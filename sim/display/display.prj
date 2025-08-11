@@ -1,0 +1,18 @@
+sv work ../../rtl/timing/display_param.sv \
+        ../../rtl/timing/display_if.sv \
+        ../../rtl/timing/rgb_if.sv \
+        ../../rtl/timing/delay_timing.sv \
+        ../../rtl/timing/delay.sv \
+        ../../rtl/timing/timing_display_signals.sv \
+        ../../rtl/timing/draw_bg.sv \
+        ../../rtl/timing/posedge_detector.sv \
+        ../../rtl/bram/bram1.sv \
+        ../../rtl/bram/bram2.sv \
+        ../../rtl/lb/read_lb.sv \
+        ../../rtl/cordic_write.sv \
+        ../../rtl/cordic_display.sv \
+        ../../rtl/top.sv \
+        ../common/tiff_writer.sv \
+        display_tb.sv
+vhdl work ../../rtl/cordic/cordic_1.vhd \
+          ../../rtl/cordic/Controlled_Phase_Generator.vhd

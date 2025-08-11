@@ -7,7 +7,6 @@ module bram2
     input logic rst,
 
     input logic we,
-    input logic rd,
     input logic [$clog2(DEPTH)-1:0] addr_rd,
     input logic [WIDTH-1:0] data_in [0:DEPTH-1],
     output logic [WIDTH-1:0] data_out,
@@ -34,9 +33,7 @@ module bram2
 
     // Continuous parallel read
     always_ff @(posedge clk) begin 
-        if(rd) begin
             data_out <= memory[addr_rd];
-        end
     end
 
 endmodule
