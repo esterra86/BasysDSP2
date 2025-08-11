@@ -1,0 +1,9 @@
+sv work ../../rtl/top.sv \
+        ../../rtl/bram/bram1.sv \
+        ../../rtl/bram/bram2.sv \
+        cordic_tb.sv
+
+vhdl work ../../rtl/cordic_1.vhd \
+        ../../rtl/Controlled_Phase_Generator.vhd \
+        ../../rtl/Frequency_Control_Word.vhd \
+        ../../rtl/blk_mem_gen_0.vhd

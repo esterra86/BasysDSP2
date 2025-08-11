@@ -1,0 +1,4 @@
+sv work ../../rtl/bram1.sv \
+        ../../rtl/bram2.sv \
+        ../../rtl/top.sv \
+        bram_tb.sv

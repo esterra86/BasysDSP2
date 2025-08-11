@@ -27,18 +27,23 @@ set target xc7a35tcpg236-1
 # Specify .xdc files location                   -- EDIT
 set xdc_files {
     constraints/basys3.xdc
+    constraints/clk_100_40.xdc
+    constraints/clk_100_40_late.xdc
 }
 
 # Specify SystemVerilog design files location   -- EDIT
 set sv_files {
     ../rtl/top.sv
+    ../rtl/bram1.sv
+    ../rtl/bram2.sv
     rtl/basys3.sv
 }
 
 # Specify Verilog design files location         -- EDIT
-# set verilog_files {
-#     path/to/file.v
-# }
+set verilog_files {
+    rtl/clk_100_40.v
+    rtl/clk_100_40_clk_wiz.v
+}
 
 # Specify VHDL design files location            -- EDIT
 # set vhdl_files {
