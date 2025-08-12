@@ -9,6 +9,7 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/bram/bram1.sv \
         ../../rtl/bram/bram2.sv \
         ../../rtl/lb/read_lb.sv \
+        ../../rtl/sint8_to_uint8.sv \
         ../../rtl/cordic_write.sv \
         ../../rtl/cordic_display.sv \
         ../../rtl/top.sv \

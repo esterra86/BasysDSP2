@@ -33,9 +33,21 @@ set xdc_files {
 
 # Specify SystemVerilog design files location   -- EDIT
 set sv_files {
-    ../rtl/top.sv
-    ../rtl/bram1.sv
-    ../rtl/bram2.sv
+    ../rtl/timing/display_param.sv 
+    ../rtl/timing/display_if.sv 
+    ../rtl/timing/rgb_if.sv 
+    ../rtl/timing/delay_timing.sv 
+    ../rtl/timing/delay.sv 
+    ../rtl/timing/timing_display_signals.sv 
+    ../rtl/timing/draw_bg.sv 
+    ../rtl/timing/posedge_detector.sv 
+    ../rtl/bram/bram1.sv 
+    ../rtl/bram/bram2.sv 
+    ../rtl/lb/read_lb.sv 
+    ../rtl/sint8_to_uint8.sv 
+    ../rtl/cordic_write.sv 
+    ../rtl/cordic_display.sv 
+    ../rtl/top.sv 
     rtl/basys3.sv
 }
 
@@ -46,9 +58,10 @@ set verilog_files {
 }
 
 # Specify VHDL design files location            -- EDIT
-# set vhdl_files {
-#    path/to/file.vhd
-# }
+set vhdl_files {
+    ../rtl/cordic/cordic_1.vhd
+    ../rtl/cordic/Controlled_Phase_Generator.vhd
+}
 
 # Specify files for a memory initialization     -- EDIT
 # set mem_files {

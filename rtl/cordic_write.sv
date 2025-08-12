@@ -21,8 +21,7 @@ logic signed [15:0] phase;
 logic [DATAW-1:0] cos,sin;
 
 logic [ADDR_B1:0] addr_b1;
-logic [2:0] cntl_reg; // {we_b2, operation on data_b1, rd_b1}
-logic [DATAW-1:0] data_b1 [0:DEPTH-1];
+logic [2:0] cntl_reg; // {we_b2, operation on dout, rd_b1}
 
 
 //GENERATE DATA
@@ -58,15 +57,10 @@ always_ff @( posedge clk ) begin
     else cntl_reg <= cntl_reg;
 end
 
-always_comb begin
-    if(cntl_reg[1]) begin
-         for (j = 0; j < DEPTH; j = j + 1) begin : READ_GEN
-            dout[j] = data_b1[j];
-         end
-    end
 
-    dout_ready = cntl_reg[2];
-end
+
+  assign  dout_ready = cntl_reg[2];
+
 
   bram1 #(.WIDTH(DATAW), .DEPTH(DEPTH)) u_b1
 (
@@ -76,7 +70,7 @@ end
     .rd(cntl_reg[0]),
     .addr_wr(addr_b1),
     .data_in(cos),
-    .data_out(data_b1)
+    .data_out(dout)
 );
 
 endmodule

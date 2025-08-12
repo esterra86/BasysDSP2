@@ -29,7 +29,7 @@ end
 
 
 initial begin
-    #770 force dut.u_draw1.sys_vsync = 1;
+    #6000 force dut.u_draw1.sys_vsync = 1;
     #20 release dut.u_draw1.sys_vsync; 
   end
 

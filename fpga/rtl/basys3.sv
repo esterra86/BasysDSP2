@@ -3,11 +3,16 @@
 module basys3 (
     input  wire clk,
     input  wire btnC,
-    input wire btnU,
-    input  logic [7:0] sw,
-    output logic [7:0] led
+    output wire [3:0] vgaRed,
+    output wire [3:0] vgaGreen,
+    output wire [3:0] vgaBlue,
+    output wire Hsync, Vsync
 );
 
+// GENERATE CLK  - clocking wizard
+
+
+// MAIN
 logic clk40, clk100;
 
 
@@ -19,13 +24,16 @@ clk_100_40 u_clk
     .locked()
 );
 
-top dut (
-    .clk(clk100),
+top dut
+(
+    .clk40(clk40),
+    .clk100(clk100),
     .rst(btnC),
-    .din(sw),
-    .start(btnU),
-    .dout(led)
+    .hsync(Hsync),
+    .vsync(Vsync),
+    .r(vgaRed),
+    .g(vgaGreen),
+    .b(vgaBlue)
 );
-
 
 endmodule
