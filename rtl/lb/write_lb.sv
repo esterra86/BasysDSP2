@@ -1,8 +1,9 @@
 module write_lb
 #(
-    parameter ADDRW_WR = 6,
-    parameter ADDRW_RD = 12,
-    parameter ADDR_MAX = 48,
+    parameter ADDR_WR = 6,
+    parameter ADDR_RD = 12,
+    parameter ADDRW_WR =$clog2(ADDR_WR),
+     parameter ADDRW_RD =$clog2(ADDR_RD),
     parameter SCALE =2,
     parameter H = 64,
     parameter W= 48
@@ -10,7 +11,7 @@ module write_lb
 (
     input logic rst,
     input logic clk,
-    timing2_if.IN in_time,
+    display_if.IN in_time,
     output logic [ADDRW_WR-1:0] addr_wr,
     output logic [ADDRW_RD-1:0] addr_rd,
     output logic we
@@ -65,7 +66,7 @@ end
 always_comb begin
     case(state)
         IDLE: state_nxt = (yactive && sys_hsync) ? WRITE : IDLE;
-        WRITE: state_nxt = (addr_wr_nxt < ADDR_MAX) ? WRITE : IDLE;
+        WRITE: state_nxt = (addr_wr_nxt < ADDR_WR) ? WRITE : IDLE;
     endcase
 end
 

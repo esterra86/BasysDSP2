@@ -11,11 +11,12 @@ module read_lb
         input logic clk_display,
         display_if.IN in_time,
         output logic [ADDRW-1:0] addr_rd,
-        output logic display
+        output logic display,
+        output logic y_in_range
     );
 
     logic [$clog2(SCALE):0] cnt_xscale;
-    logic y_in_range, x_in_range, xscale_rst;
+    logic x_in_range, xscale_rst;
       
     always_comb begin
         x_in_range = (in_time.sx >= 0 && in_time.sx < SCALE*W) ;

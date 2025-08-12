@@ -19,7 +19,7 @@ module bram2
     integer i;
 
     // Write logic: regular write to one register
-    always @(posedge clk or posedge rst) begin
+    always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
             ready <= 0;
             for (i = 0; i < DEPTH; i = i + 1)
@@ -34,9 +34,8 @@ module bram2
 
     // Continuous parallel read
     always_ff @(posedge clk) begin 
-        if(rd) begin
-            data_out <= memory[addr_rd];
-        end
+         for (i = 0; i < DEPTH; i = i + 1)
+             memory[i] <= data_in[i];
     end
 
 endmodule
