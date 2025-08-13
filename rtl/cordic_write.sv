@@ -32,7 +32,7 @@ Controlled_Phase_Generator  u_CPG(
     .output_valid_flag(valid_phase)       // Phase valid flag
 );
 
-cordic_1 u_cordic
+cordic_0 u_cordic
 (
     .aclk(clk),
     .s_axis_phase_tvalid(valid_phase),

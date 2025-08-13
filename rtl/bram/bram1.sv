@@ -13,7 +13,7 @@ module bram1 #(
 );
 
     integer i,j;
-    reg [WIDTH-1:0] memory [0:DEPTH-1];
+    (* ram_style = "block" *) reg [WIDTH-1:0] memory [0:DEPTH-1];
 
     // Write logic: regular write to one register
     always @(posedge clk or posedge rst) begin
