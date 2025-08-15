@@ -41,9 +41,7 @@ set sv_files {
     ../rtl/timing/timing_display_signals.sv 
     ../rtl/timing/draw_bg.sv 
     ../rtl/timing/posedge_detector.sv 
-    ../rtl/bram/bram1.sv 
-    ../rtl/bram/bram2.sv 
-    ../rtl/lb/read_lb.sv 
+    ../rtl/cordic_wrapper.sv 
     ../rtl/sint8_to_uint8.sv 
     ../rtl/cordic_write.sv 
     ../rtl/cordic_display.sv 
@@ -61,6 +59,7 @@ set verilog_files {
 set vhdl_files {
     ../rtl/cordic/cordic_1.vhd
     ../rtl/cordic/Controlled_Phase_Generator.vhd
+    ../rtl/bram/ram_8_256.vhd
 }
 
 # Specify files for a memory initialization     -- EDIT

@@ -10,58 +10,57 @@ module cordic_display
 );
 localparam COORDW = 10;
 localparam DATAW = 8;
-localparam DEPTH = 512;
+localparam DEPTH = 256;
+localparam W=256;//8BIT
+localparam H = 256; //DEPTH - LICZBA PRÓBEK
 
-logic [DATAW-1:0] b1_dout [0:DEPTH-1];
-logic [8-1:0] b2_din [0:DEPTH-1];
-logic b2_we;
+logic [DATAW-1:0] data_cordic;
+logic [DATAW-1:0] data_convert, dout_ram1;
 
-logic [DATAW-1:0] b2_dout;
-logic display;
-logic [$clog2(DATAW)-1:0] addr_lb;
-logic [$clog2(DEPTH)-1:0] addr2;
+logic [$clog2(DEPTH)-1:0] addra, addrb;
+logic display, valid, wea;
 
-
-
-cordic_write #(.FCW(16'h001), .DEPTH(DEPTH) , .DATAW(8)) 
-u_c1
-(
-    .rst,
-    .clk(clk_sys),
-    .write(sys_vsync),
-    .dout_ready(b2_we),
-    .dout(b1_dout)
-);
-genvar i;
-generate
-    for (i = 0 ;i<DEPTH ; i=i+1) begin
-        sint8_to_uint8 u_convert( .din(b1_dout[i]), .dout(b2_din[i]));
-    end
-endgenerate
-
-bram2 #(.WIDTH(8), .DEPTH(DEPTH)) u_b2
-(
-    .clk(clk_sys),
-    .rst,
-    .we(b2_we),
-    .addr_rd(addr2),
-    .data_in(b2_din),
-    .data_out(b2_dout)
-);
+assign display = (in_time.sx >= 0 && in_time.sx < W) && (in_time.sy >= 1 && in_time.sy < (1 + H)) ;
 
 posedge_detector u_det_hsync ( .clk(clk_sys), .rst, .sig_in(in_time.hsync), .out(sys_hsync));
 posedge_detector u_det_vsync (  .clk(clk_sys), .rst, .sig_in(in_time.vsync), .out(sys_vsync));
 
-assign display = (in_time.sx >= 0 && in_time.sx < DEPTH) && (in_time.sy >= 1 && in_time.sy < (1 +255));
-always_ff @( posedge clk_display ) begin : blockName
-    if(rst || sys_hsync) addr2 <=0;
-    else if(display) addr2 <= addr2+1;
-    else addr2 <= addr2;
+cordic_wrapper u_c1 (.rst, .clk(clk_sys), .valid,  .dout(data_cordic) );
+
+
+sint8_to_uint8 u_convert( .din(data_cordic), .dout(data_convert));
+
+ram_8_256 u_ram1
+(
+    .clka(clk_sys),
+    .wea,
+    .addra,
+    .dina(data_convert),
+    .clkb(clk_display),
+    .addrb,
+    .enb(display),
+    .doutb(dout_ram1)
+);
+always_ff @( posedge clk_sys ) begin : blockName
+    if(rst) wea <=0;
+    else if(sys_vsync && valid) wea<=1;
+    else if (addra == DEPTH-1) wea <=0;
+    else wea<=wea;
+end
+
+always_ff @( posedge clk_sys ) begin : cnt_addra
+    if(rst) addra <=0;
+    else addra <= wea ? addra+1 : 0;
+end
+
+always_ff @( posedge clk_display ) begin : cnt_addrB
+    if(rst||sys_hsync) addrb <=0;
+    else if(display) addrb <= addrb+1;
 end
 
 
 logic active;
-assign active = b2_dout == in_time.sy[7:0];
+assign active = dout_ram1 == in_time.sy[7:0];
 always_ff @(posedge clk_display) begin
     if (display && active) begin
         out_paint.rgb <= 12'h777;
