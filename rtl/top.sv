@@ -31,10 +31,10 @@ module top #(parameter CORDW=10) (
         .out_paint(p1)
     );
 
-    cordic_display u_draw1
+    keyboard_wrapper u_draw
     (
-        .clk_sys(clk100),
         .clk_display(clk40),
+        .clk_sys(clk100),
         .rst,
         .in_time(t1),
         .out_time(t2),
