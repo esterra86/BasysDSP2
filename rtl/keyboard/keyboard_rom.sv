@@ -7,6 +7,8 @@ module keyboard_rom
     parameter H=16
 ) (
     input logic clk_sys, clk_display, rst,
+    input logic btn_pressed,
+    input logic [8:0] buttons,
     input logic x_in_range, y_in_range, sys_hsync, 
     output logic [CIDX-1:0] cidx
 
@@ -19,6 +21,7 @@ logic [CIDX-1:0] lb2 [W-1:0];
 logic [$clog2(H)-1:0] ycnt;
 logic [$clog2(W)-1:0] xcnt, addr_lb2;
 logic [CIDX-1:0] lb2col;
+logic [8:0] pos_to_btn;
 
 
 
@@ -53,6 +56,15 @@ cnt_with_scale #(.SCALE(SCALE),.MAX_VAL(W) ) u_Xcnt
 rom #(.WIDTH(W*CIDX), .DEPTH(H), .INIT_FILE(INIT_FILE)) u_img
  (.clk(clk_sys), .rst, .addr(ycnt), .dout(img_to_lb1));
 
-assign cidx = lb2[xcnt];
+pos_to_btn #(.XPOS(3), .YPOS(1), .BTN_W(10), .BTN_H(16), .YW($clog2(H)), .XW($clog2(W))) 
+u_btnpos 
+(.y(ycnt), .x(xcnt), .active(), .buttons(pos_to_btn));
+
+always_comb begin
+    if(btn_pressed && buttons==pos_to_btn)
+        cidx = ~lb2[xcnt] ;
+    else
+        cidx = lb2[xcnt] ;
+end
 
 endmodule

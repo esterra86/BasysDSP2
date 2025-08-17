@@ -6,7 +6,8 @@ module basys3 (
     output wire [3:0] vgaRed,
     output wire [3:0] vgaGreen,
     output wire [3:0] vgaBlue,
-    output wire Hsync, Vsync
+    output wire Hsync, Vsync,
+    inout wire  PS2Clk,PS2Data
 );
 
 // GENERATE CLK  - clocking wizard
@@ -33,7 +34,9 @@ top dut
     .vsync(Vsync),
     .r(vgaRed),
     .g(vgaGreen),
-    .b(vgaBlue)
+    .b(vgaBlue),
+    .ps2_clk(PS2Clk),
+    .ps2_data(PS2Data)
 );
 
 endmodule

@@ -28,10 +28,20 @@ initial begin
 end
 
 
-//initial begin
-//    #6000 force dut.u_draw1.sys_vsync = 1;
-//    #20 release dut.u_draw1.sys_vsync; 
-//  end
+initial begin
+    #40 force dut.u_k1.sys_vsync = 1;
+    #20 release dut.u_k1.sys_vsync; 
+  end
+
+initial begin
+    #100 force dut.m0.ypos = 11'd5;
+    force dut.m0.xpos = 11'd12;
+    #(2*T_CLK100) force dut.m0.left=1;
+    #(3*T_CLK100) release dut.m0.left;
+    #20 force dut.m0.ypos = 11'd5;
+    force dut.m0.xpos = 11'd100;
+  end
+
 
 initial begin
     $timeformat(-3, 5, "ms");
@@ -55,7 +65,9 @@ top dut (
     .vsync(vsync),
     .r(r),
     .g(g),
-    .b(b)
+    .b(b),
+    .ps2_clk(),
+    .ps2_data()
 );
 
 

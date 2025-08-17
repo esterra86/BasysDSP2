@@ -1,4 +1,4 @@
-module time_ctl 
+module time_cntl 
 #(
     parameter POSY = 1,
     parameter POSX=10,
@@ -12,6 +12,7 @@ module time_ctl
 );
 
 posedge_detector u_det_hsync ( .clk(clk_sys), .rst, .sig_in(in_time.hsync), .out(sys_hsync));
+
 
 always_comb begin
     x_in_range = (in_time.sx >= POSX && in_time.sx < POSX+W*SCALE); 

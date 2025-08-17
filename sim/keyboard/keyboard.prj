@@ -6,11 +6,18 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/timing/timing_display_signals.sv \
         ../../rtl/timing/draw_bg.sv \
         ../../rtl/timing/posedge_detector.sv \
-        ../../rtl/rom.sv \
-        ../../rtl/time_cntl.sv \
-        ../../rtl/keyboard_wrapper.sv \
-        ../../rtl/keyboard_rom.sv \
+        ../../rtl/timing/time_cntl.sv \
+        ../../rtl/bram/rom.sv \
+        ../../rtl/mouse/mouse_if.sv \
+        ../../rtl/keyboard/keyboard_wrapper.sv \
+        ../../rtl/keyboard/keyboard_rom.sv \
+        ../../rtl/keyboard/keyboard_cntl.sv \
+        ../../rtl/pos_to_btn.sv \
         ../../rtl/cnt_with_scale.sv \
         ../../rtl/top.sv \
         ../common/tiff_writer.sv \
         keyboard_tb.sv
+
+vhdl work ../../rtl/mouse/MouseCtl.vhd \
+          ../../rtl/mouse/Ps2Interface.vhd \
+          ../../rtl/mouse/MouseDisplay.vhd \

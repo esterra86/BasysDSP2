@@ -41,10 +41,14 @@ set sv_files {
     ../rtl/timing/timing_display_signals.sv 
     ../rtl/timing/draw_bg.sv 
     ../rtl/timing/posedge_detector.sv 
-    ../rtl/cordic_wrapper.sv 
-    ../rtl/sint8_to_uint8.sv 
-    ../rtl/cordic_write.sv 
-    ../rtl/cordic_display.sv 
+    ../rtl/timing/time_cntl.sv 
+    ../rtl/bram/rom.sv 
+    ../rtl/mouse/mouse_if.sv 
+    ../rtl/keyboard/keyboard_wrapper.sv 
+    ../rtl/keyboard/keyboard_rom.sv 
+    ../rtl/keyboard/keyboard_cntl.sv 
+    ../rtl/pos_to_btn.sv 
+    ../rtl/cnt_with_scale.sv 
     ../rtl/top.sv 
     rtl/basys3.sv
 }
@@ -57,12 +61,13 @@ set verilog_files {
 
 # Specify VHDL design files location            -- EDIT
 set vhdl_files {
-    ../rtl/cordic/cordic_1.vhd
-    ../rtl/cordic/Controlled_Phase_Generator.vhd
-    ../rtl/bram/ram_8_256.vhd
+    ../rtl/mouse/MouseCtl.vhd 
+    ../rtl/mouse/Ps2Interface.vhd 
+    ../rtl/mouse/MouseDisplay.vhd 
 }
 
 # Specify files for a memory initialization     -- EDIT
-# set mem_files {
-#    path/to/file.data
-# }
+ set mem_files {
+    ../rtl/data/color/grey16_4b.mem
+    ../rtl/data/keyboard.mem
+}
