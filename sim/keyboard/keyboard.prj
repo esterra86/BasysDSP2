@@ -1,4 +1,5 @@
 sv work ../../rtl/timing/display_param.sv \
+        ../../rtl/keyboard/keyboard_param.sv \
         ../../rtl/timing/display_if.sv \
         ../../rtl/timing/rgb_if.sv \
         ../../rtl/timing/delay_timing.sv \
@@ -6,14 +7,13 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/timing/timing_display_signals.sv \
         ../../rtl/timing/draw_bg.sv \
         ../../rtl/timing/posedge_detector.sv \
-        ../../rtl/timing/time_cntl.sv \
+        ../../rtl/timing/in_range.sv \
+        ../../rtl/mouse/draw_mouse.sv \
         ../../rtl/bram/rom.sv \
-        ../../rtl/mouse/mouse_if.sv \
+        ../../rtl/bram/simple_reg.sv \
         ../../rtl/keyboard/keyboard_wrapper.sv \
-        ../../rtl/keyboard/keyboard_rom.sv \
         ../../rtl/keyboard/keyboard_cntl.sv \
-        ../../rtl/pos_to_btn.sv \
-        ../../rtl/cnt_with_scale.sv \
+        ../../rtl/keyboard/pos_to_btn.sv \
         ../../rtl/top.sv \
         ../common/tiff_writer.sv \
         keyboard_tb.sv
@@ -21,3 +21,4 @@ sv work ../../rtl/timing/display_param.sv \
 vhdl work ../../rtl/mouse/MouseCtl.vhd \
           ../../rtl/mouse/Ps2Interface.vhd \
           ../../rtl/mouse/MouseDisplay.vhd \
+

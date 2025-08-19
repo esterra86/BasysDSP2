@@ -1,8 +1,8 @@
 module draw_mouse
 (
     input  logic clk,rst,
-    timing2_if.OUT out_time,
-    timing2_if.IN in_time,
+    display_if.OUT out_time,
+    display_if.IN in_time,
     rgb_if.OUT out_paint,
     rgb_if.IN in_paint,   
     input logic [11:0] xpos,ypos

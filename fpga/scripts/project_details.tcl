@@ -33,22 +33,22 @@ set xdc_files {
 
 # Specify SystemVerilog design files location   -- EDIT
 set sv_files {
-    ../rtl/timing/display_param.sv 
+        ../rtl/timing/display_param.sv 
+    ../rtl/keyboard/keyboard_param.sv 
     ../rtl/timing/display_if.sv 
     ../rtl/timing/rgb_if.sv 
     ../rtl/timing/delay_timing.sv 
     ../rtl/timing/delay.sv 
-    ../rtl/timing/timing_display_signals.sv 
+    ../rtl/timing/timing_display_signals.sv
     ../rtl/timing/draw_bg.sv 
     ../rtl/timing/posedge_detector.sv 
-    ../rtl/timing/time_cntl.sv 
+    ../rtl/mouse/draw_mouse.sv
+    ../rtl/timing/in_range.sv 
     ../rtl/bram/rom.sv 
-    ../rtl/mouse/mouse_if.sv 
+    ../rtl/bram/simple_reg.sv 
     ../rtl/keyboard/keyboard_wrapper.sv 
-    ../rtl/keyboard/keyboard_rom.sv 
     ../rtl/keyboard/keyboard_cntl.sv 
-    ../rtl/pos_to_btn.sv 
-    ../rtl/cnt_with_scale.sv 
+    ../rtl/keyboard/pos_to_btn.sv 
     ../rtl/top.sv 
     rtl/basys3.sv
 }
@@ -68,6 +68,6 @@ set vhdl_files {
 
 # Specify files for a memory initialization     -- EDIT
  set mem_files {
-    ../rtl/data/color/grey16_4b.mem
-    ../rtl/data/keyboard.mem
+    ../rtl/data/color/k5_100x132_pal.mem
+    ../rtl/data/k5_100x132.mem
 }

@@ -1,4 +1,4 @@
-module shfreg #(
+module lock #(
     parameter N
 ) (
     input logic rst, clk,

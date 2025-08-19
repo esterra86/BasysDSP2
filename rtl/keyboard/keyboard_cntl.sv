@@ -2,22 +2,23 @@ module keyboard_cntl
 #(
     parameter XPOS = 1+2,
     parameter YPOS = 10,
-    parameter BTN_W = 60,
-    parameter BTN_H = 128,
     parameter N_LOCK= 2
 )(
     input logic clk, rst, 
-    input logic vsync,
+    input logic sys_vsync,
     input logic [11:0] m_x,
     input logic [11:0] m_y,
+    input logic open_btn,
+    input logic [1:0] close_btn,
     input logic m_left,
     output logic [8:0] buttons,
-    output logic pressed
+    output logic pressed,
+    output logic is_key_on
     
 );
 
 logic [8:0] buttons_nxt,pos_to_btn; //withput zero for now
-logic active_buttons, pressed_nxt, sys_vsync; 
+logic active_pos, pressed_nxt, active; 
 logic [$clog2(N_LOCK)-1:0] cnt_lock;
 
 typedef enum logic { 
@@ -26,20 +27,26 @@ typedef enum logic {
 } tState;
 tState state, state_nxt;
 
-pos_to_btn #(.XPOS(XPOS), .YPOS(YPOS), .BTN_W(BTN_W), .BTN_H(BTN_H), .YW(12), .XW(12)) u_btnpos 
-(.y(m_y), .x(m_x), .active(active_buttons), .buttons(pos_to_btn));
+pos_to_btn #(.XPOS(XPOS), .YPOS(YPOS), .YW(12), .XW(12) )
+u_btnpos 
+(.y(m_y), .x(m_x), .active(active_pos), .buttons(pos_to_btn));
 
-posedge_detector u_det_vsync ( .clk, .rst, .sig_in(vsync), .out(sys_vsync));
-
+always_ff @( posedge clk ) begin
+    if(rst) is_key_on <=0;
+    else if(open_btn) is_key_on <=1;
+    else if(close_btn !=0) is_key_on <=0;
+end
 always_comb begin
+    active = active_pos && is_key_on;
+
     case (state)
-        IDLE:  state_nxt = (active_buttons && m_left) ? LOCK : IDLE;
+        IDLE:  state_nxt = (active && m_left) ? LOCK : IDLE;
         LOCK: state_nxt = cnt_lock<N_LOCK ? LOCK : IDLE;
     endcase
 
     case (state)
-        IDLE: begin buttons_nxt = (active_buttons && m_left) ? pos_to_btn : '0; 
-        pressed_nxt=  (active_buttons && m_left) ? 1 : 0; end
+        IDLE: begin buttons_nxt = (active && m_left) ? pos_to_btn : '0; 
+        pressed_nxt=  (active && m_left) ? 1 : 0; end
         LOCK: begin buttons_nxt = buttons; pressed_nxt=1; end
     endcase
 end

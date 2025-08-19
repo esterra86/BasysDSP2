@@ -28,20 +28,16 @@ initial begin
 end
 
 
+/*
 initial begin
-    #40 force dut.u_k1.sys_vsync = 1;
-    #20 release dut.u_k1.sys_vsync; 
+    #100 force dut.m_ypos = 11'd45;
+    force dut.m_xpos = 11'd25;
+    #(2*T_CLK100) force dut.m_left=1;
+    #(3*T_CLK100) release dut.m_left;
+    #20 force dut.m_ypos = 11'd5;
+    force dut.m_xpos = 11'd100;
   end
-
-initial begin
-    #100 force dut.m0.ypos = 11'd5;
-    force dut.m0.xpos = 11'd12;
-    #(2*T_CLK100) force dut.m0.left=1;
-    #(3*T_CLK100) release dut.m0.left;
-    #20 force dut.m0.ypos = 11'd5;
-    force dut.m0.xpos = 11'd100;
-  end
-
+*/
 
 initial begin
     $timeformat(-3, 5, "ms");

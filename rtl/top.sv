@@ -13,18 +13,23 @@ module top #(parameter CORDW=10) (
 
     localparam KEYBOARD_POSX = 10, KEYBOARD_POSY = 1;
     localparam BTN_H = 16, BTN_W=8;
-    rgb_if p1(), p2();
-    display_if t0(), t1(), t2();
+    rgb_if p1(), p2(), p3();
+    display_if t0(), t1(), t2(), t3();
     logic [11:0] m_xpos;
     logic [11:0] m_ypos;
     wire pressed, m_left;
     logic [8:0] buttons;
+
+    logic sys_hsync, sys_vsync;
 
     timing_display_signals u_timing(
         .clk(clk40),
         .rst(rst),
         .out(t0)
     );
+
+    posedge_detector u_det_vsync ( .clk(clk100), .rst, .sig_in(t1.vsync), .out(sys_vsync));
+    posedge_detector u_det_hsync ( .clk(clk100), .rst, .sig_in(t1.hsync), .out(sys_hsync));
 
     // DRAWING LOGIC and RGB
 
@@ -46,23 +51,37 @@ module top #(parameter CORDW=10) (
     .right()
 	);
 
-    keyboard_cntl #(.XPOS(KEYBOARD_POSX), .YPOS(KEYBOARD_POSY), .BTN_H(BTN_H*2), .BTN_W(BTN_W*2)) u_k1 
+    close_open_keyboard u_k1(
+    .clk(clk100), .rst,
+    .m_right,
+    .in_time(t1),
+    .open_btn,
+    .close_btn
+);
+
+
+    keyboard_cntl #(.XPOS(KEYBOARD_POSX), .YPOS(KEYBOARD_POSY), .N_LOCK(3)) u_k2 
     (
         .clk(clk100), 
         .rst, 
         .m_x(m_xpos),
         .m_y(m_ypos),
         .m_left(m_left),
-        .vsync(t1.vsync),
+        .sys_vsync,
+        .open_btn,
+        .close_btn,
         .pressed,
-        .buttons 
+        .buttons,
+        .is_key_on
     );
 
-    keyboard_wrapper u_k2
+    keyboard_wrapper #(.XPOS(KEYBOARD_POSX), .YPOS(KEYBOARD_POSY))u_k3
     (
         .clk_display(clk40),
         .clk_sys(clk100),
         .rst,
+        .sys_hsync,
+        .sys_vsync,
         .in_time(t1), 
         .out_time(t2),
         .in_paint(p1), 
@@ -71,11 +90,22 @@ module top #(parameter CORDW=10) (
         .buttons
     );
 
-    always_comb begin
-        hsync = t2.hsync;
-        vsync <= t2.vsync;
+    draw_mouse  u_draw_mouse(
+            .clk(clk40),
+            .rst,
+            .in_time(t2),
+            .in_paint(p2),
+            .out_time(t3),
+            .out_paint(p3),
+            .xpos(m_xpos),
+            .ypos(m_ypos)
+    );
 
-        {r,g,b}  = p2.rgb;  
+    always_comb begin
+        hsync = t3.hsync;
+        vsync <= t3.vsync;
+
+        {r,g,b}  = p3.rgb;  
     end
 
 
