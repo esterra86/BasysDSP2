@@ -1,4 +1,4 @@
-module keyboard_cntl 
+module key_cntl 
 #(
     parameter XPOS = 1+2,
     parameter YPOS = 10,
@@ -8,16 +8,13 @@ module keyboard_cntl
     input logic sys_vsync,
     input logic [11:0] m_x,
     input logic [11:0] m_y,
-    input logic open_btn,
-    input logic [1:0] close_btn,
-    input logic m_left,
-    output logic [8:0] buttons,
+    input logic m_left, start_key,
+    output logic [3:0] btn,
     output logic pressed,
-    output logic is_key_on
     
 );
 
-logic [8:0] buttons_nxt,pos_to_btn; //withput zero for now
+logic [4:0] btn_nxt,pos_to_btn; //withput zero for now
 logic active_pos, pressed_nxt, active; 
 logic [$clog2(N_LOCK)-1:0] cnt_lock;
 
@@ -29,12 +26,17 @@ tState state, state_nxt;
 
 pos_to_btn #(.XPOS(XPOS), .YPOS(YPOS), .YW(12), .XW(12) )
 u_btnpos 
-(.y(m_y), .x(m_x), .active(active_pos), .buttons(pos_to_btn));
+(.y(m_y), .x(m_x), .active(active_pos), .btn(pos_to_btn));
 
 always_ff @( posedge clk ) begin
     if(rst) is_key_on <=0;
-    else if(open_btn) is_key_on <=1;
-    else if(close_btn !=0) is_key_on <=0;
+    else if(start_key) is_key_on <=1;
+    else if(btn == OK) is_key_on <=0;
+end
+always_ff @( posedge clk ) begin
+    if(rst) pressed <=0;
+    else if(active && m_left) <=1;
+    else pressed <=0;
 end
 always_comb begin
     active = active_pos && is_key_on;
@@ -45,21 +47,18 @@ always_comb begin
     endcase
 
     case (state)
-        IDLE: begin buttons_nxt = (active && m_left) ? pos_to_btn : '0; 
-        pressed_nxt=  (active && m_left) ? 1 : 0; end
-        LOCK: begin buttons_nxt = buttons; pressed_nxt=1; end
+        IDLE: begin btn_nxt = (active && m_left) ? pos_to_btn : '0;  end
+        LOCK: begin btn_nxt = btn;  end
     endcase
 end
 
 always_ff @( posedge clk ) begin
     if(rst) begin
         state <= IDLE;
-        buttons <= '0;
-        pressed <='0;
+        btn <= '0;
     end else begin
         state <= state_nxt;
-        buttons <= buttons_nxt;
-        pressed <= pressed_nxt;
+        btn <= btn_nxt;
     end
 end
 

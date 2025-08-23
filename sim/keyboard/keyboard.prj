@@ -11,8 +11,8 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/mouse/draw_mouse.sv \
         ../../rtl/bram/rom.sv \
         ../../rtl/bram/simple_reg.sv \
-        ../../rtl/keyboard/keyboard_wrapper.sv \
-        ../../rtl/keyboard/keyboard_cntl.sv \
+        ../../rtl/linebuffer_cntl.sv \
+        ../../rtl/keyboard/key_display.sv \
         ../../rtl/keyboard/pos_to_btn.sv \
         ../../rtl/top.sv \
         ../common/tiff_writer.sv \

@@ -2,43 +2,65 @@
 
  package keyboard_param;
 
-   localparam K_FILE = "../../rtl/data/k6_100x136.mem";
+   localparam K_FILE = "../../rtl/data/k8_75x118.mem";
+   localparam COLOR_FILE=  "../../rtl/data/color/k8_75x118_pal.mem";
 
-   localparam NULL = 12'o7777;
-   localparam DEL = 12'o1000;
-   localparam CANCEL = 2'b10;
-   localparam ACCEPT = 2'b01;
+   localparam NULL = 4'hb;
+   localparam DEL = 4'he;
+   localparam OK = 4'hd;
 
-  localparam N_CHAR =2;
+  localparam N_CHAR =3;
   localparam CHAR_W =8;
-  localparam CHAR_H=16
-  localparam BOX_XPOS = 20;
-  localparam BOX_YPOS = 10;
-  localparam BOX_W = (2+CHAR_W+2)*N_CHAR;
-  localparam BOX_H = 2+CHAR_H+2
+  localparam CHAR_H=16;
+  localparam BOX_OFFSET=2;
+  localparam BORDER=5;
+  localparam TEXT_W = CHAR_W*N_CHAR;
+  localparam BOX_W = 1*(BORDER +BOX_OFFSET) + TEXT_W;
+  localparam BOX_H = 1*(BORDER +BOX_OFFSET) + CHAR_H;
+  localparam TEXT_X = BORDER +BOX_OFFSET;
+  localparam TEXT_Y = BORDER +BOX_OFFSET;
 
 
-   localparam KEYBOARD_H = 136;
-   localparam KEYBOARD_W = 100;
 
-   localparam BTN_H=25;
-   localparam BTN_W=25;
+   localparam KEYBOARD_H = 118;
+   localparam KEYBOARD_W = 75;
 
-   localparam SPACEX=6;
-   localparam SPACEY=5;
+   localparam BTN_H=27;
+   localparam BTN_W=22;
+   localparam SPACEX=2;
+   localparam SPACEY=1;
+   localparam OFFSET_X=4;
+   localparam OFFSET_Y=3;
 
-   localparam OFFSET_X=8;
-   localparam OFFSET_Y=15;
+  localparam X_BTN1 = OFFSET_X ;
+  localparam Y_BTN1 = OFFSET_Y ;
+  localparam X_BTN2 = OFFSET_X + BTN_W +SPACEX;
+  localparam Y_BTN2 = OFFSET_Y ;
+  localparam X_BTN3 = OFFSET_X + 2*BTN_W +2*SPACEX;
+  localparam Y_BTN3 = OFFSET_Y ;
 
-   localparam CANCEL_XPOS =68;
-   localparam CANCEL_YPOS =2;
-   localparam CANCEL_W= 8;
-   localparam CANCEL_H=10;
+  localparam X_BTN4 = OFFSET_X ;
+  localparam Y_BTN4 = OFFSET_Y + BTN_H + SPACEY ;
+  localparam X_BTN5 = OFFSET_X + BTN_W +SPACEX;
+  localparam Y_BTN5 = OFFSET_Y + BTN_H + SPACEY ;
+  localparam X_BTN6 = OFFSET_X + 2*BTN_W +2*SPACEX;
+  localparam Y_BTN6 = OFFSET_Y + BTN_H + SPACEY ;
 
-   localparam OK_XPOS =71;
-   localparam OK_YPOS =71;
-   localparam OK_W =8;
-   localparam OK_H =10;
+  localparam X_BTN7 = OFFSET_X ;
+  localparam Y_BTN7 = OFFSET_Y + 2*(BTN_H + SPACEY) ;
+  localparam X_BTN8 = OFFSET_X + BTN_W +SPACEX;
+  localparam Y_BTN8 = OFFSET_Y + 2*(BTN_H + SPACEY) ;
+  localparam X_BTN9 = OFFSET_X + 2*BTN_W +2*SPACEX;
+  localparam Y_BTN9 = OFFSET_Y + 2*(BTN_H + SPACEY) ;
+
+  localparam X_BTN0 = OFFSET_X ;
+  localparam Y_BTN0 = OFFSET_Y + 3*(BTN_H + SPACEY);
+
+  localparam X_OK = OFFSET_X + 3*(BTN_W +SPACEX);
+  localparam Y_OK = OFFSET_Y + 2 *(BTN_H + SPACEY);
+
+  localparam X_DEL = OFFSET_X + 3*(BTN_W +SPACEX);
+  localparam Y_DEL = OFFSET_Y;
 
     
 endpackage

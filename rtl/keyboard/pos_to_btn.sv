@@ -1,64 +1,63 @@
 module pos_to_btn #(
     parameter XPOS = 1+2,
     parameter YPOS = 10,
-    parameter YW = 10,
-    parameter XW = 10
+    parameter COORDW=11
 )(
-    input logic [XW-1:0] x,
-    input logic [YW-1:0] y,
-    output logic active,
-    output logic [4:0] btns
+    input logic [COORDW-1:0] x,
+    input logic [COORDW-1:0] y,
+    output logic [4:0] btn,
+    output logic active
 );
 
 import keyboard_param::*;
-logic [1:0] col; //3cols
-logic [11:0] row; //4rows
-logic [11:0] indx;
 
-always_comb begin :btny
-    if(y >= YPOS + OFFSET_Y && y < YPOS + OFFSET_Y+ BTN_H )              
-        row = 12'o1;
-    else if(y >=YPOS + OFFSET_Y+SPACEY+ BTN_H  && y < YPOS + OFFSET_Y+SPACEY+ (2*BTN_H) ) 
-        row = 12'o10;
-    else if(y >= YPOS + OFFSET_Y+2*SPACEY+ + (2*BTN_H)  && y < YPOS + OFFSET_Y+2*SPACEY+ + (3*BTN_H) )  
-        row = 12'o100;
-    else if(y >= YPOS + OFFSET_Y+3*SPACEY+ + (3*BTN_H)  && y < YPOS + OFFSET_Y+3*SPACEY+ + (4*BTN_H) )  
-        row = 12'h1000;
-    else 
-        row = '0;
-end
+in_range #(.XPOS(XPOS+X_BTN0), .YPOS(Y_BTN0), .W(BTN_W), .H(BTN_H), .COORDW(COORDW)) u_btn0
+(.x, .y, .active(btn0));
 
-always_comb begin :btnx
-        if(x >= XPOS + OFFSET_X && x < XPOS+OFFSET_X + BTN_W )              
-            col = 2'd0;
-        else if(x >= XPOS + OFFSET_X + SPACEX + BTN_W && x < (XPOS + OFFSET_X + SPACEX + 2*BTN_W))    
-            col = 2'd1;
-        else if(x >= (XPOS + OFFSET_X + 2*SPACEX + 2*BTN_W) && x < (XPOS + OFFSET_X + 2*SPACEX+ 3*BTN_W) ) 
-            col = 2'd2;
-        else 
-            col =2'd3;
-    end
+in_range #(.XPOS(XPOS+X_BTN1), .YPOS(Y_BTN1), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn1
+(.x, .y, .active(btn1));
+in_range #(.XPOS(XPOS+X_BTN2), .YPOS(Y_BTN2), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn2
+(.x, .y, .active(btn2));
+in_range #(.XPOS(XPOS+X_BTN3), .YPOS(Y_BTN3), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn3
+(.x, .y, .active(btn3));
 
+in_range #(.XPOS(XPOS+X_BTN4), .YPOS(Y_BTN4), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn4
+(.x, .y, .active(btn4));
+in_range #(.XPOS(XPOS+X_BTN5), .YPOS(Y_BTN5), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn5
+(.x, .y, .active(btn5));
+in_range #(.XPOS(XPOS+X_BTN6), .YPOS(Y_BTN6), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn6
+(.x, .y, .active(btn6));
 
-assign    active = row != 0 && col !=3;
-assign indx = row<<col;
+in_range #(.XPOS(XPOS+X_BTN7), .YPOS(Y_BTN7), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn7
+(.x, .y, .active(btn7));
+in_range #(.XPOS(XPOS+X_BTN8), .YPOS(Y_BTN8), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn8
+(.x, .y, .active(btn8));
+in_range #(.XPOS(XPOS+X_BTN9), .YPOS(Y_BTN9), .W(BTN_W), .H(BTN_H) ,.COORDW(COORDW)) u_btn9
+(.x, .y, .active(btn9));
 
-always_comb begin : blockName
-    case (indx)
-        12'o0001: btns = 1;
-        12'o0002: btns = 2;
-        12'o0004: btns = 3;
-        12'o0010: btns = 4;
-        12'o0020: btns = 5;
-        12'o0040: btns = 6;
-        12'o0100: btns = 7;
-        12'o0200: btns = 8;
-        12'o0400: btns = 9;
-        12'o1000: btns = DEL;
-        12'o1000: btns = 0;
-        default: btns = NULL;
+in_range #(.XPOS(XPOS+X_OK), .YPOS(Y_OK), .W(2*BTN_W), .H(2*BTN_H) ,.COORDW(COORDW)) u_ok
+(.x, .y, .active(ok));
+in_range #(.XPOS(XPOS+X_DEL), .YPOS(Y_DEL), .W(2*BTN_W), .H(2*BTN_H) ,.COORDW(COORDW)) u_del
+(.x, .y, .active(del));
+
+always_comb begin
+    case ({ok, del, btn0,btn1,btn2,btn3,btn4,btn5, btn6,btn7, btn8, btn9})
+        12'h800: btn=OK;
+        12'h400: btn=DEL;
+        12'h200: btn=0;
+        12'h100: btn=1; 
+        12'h080: btn=2;
+        12'h040: btn=3; 
+        12'h020: btn=4;
+        12'h010: btn=5; 
+        12'h008: btn=6;
+        12'h004: btn=7; 
+        12'h002: btn=8;
+        12'h001: btn=9; 
+        default: btn= NULL;
     endcase
-end
 
+    active = btn !=NULL;
+end
 
 endmodule

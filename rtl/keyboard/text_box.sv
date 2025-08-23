@@ -1,37 +1,46 @@
 module text_box #(
-    parameter INIT_FILE="../../rtl/data/digites.mem"
-    parameter XPOS= 100,
-    parameter YPOS = 5,
+    parameters
 ) (
-    input logic rst,clk_sys,clk_display,
-    input logic [1:0] close_btn,
-    input logic [3:0] btns,
-    input logic pressed,
-    output logic [3:0] value_out;
-
+     input logic clk_sys, clk_display, rst,
+    input logic sys_hsync,sys_vsync,
+    input logic [3:0] btn,
+    input logic pressed, m_left,
+    display_if.IN in_time,
+    display_if.OUT out_time,
+    rgb_if.IN in_paint,
+    rgb_if.OUT out_paint,
+    output logic [?-1:0] value_out,
+    output logic start_key
 );
-import keyboard_param::*;
-logic char_cnt;
-logic box_temp, box_out, box_old, box_nxt, value_out;
-posedge_detector u_det_vsync ( .clk(clk100), .rst, .sig_in(pressed), .out(sys_pressed));
+    
+    text_box_cntl #(.XPOS ,.YPOS ) u_cntl 
+    (
+    .rst,clk_sys,clk_display,
+    .m_left,
+    .x(in_time.x),
+    .y(in_time.y),
+    .btn,
+    .pressed,
+    .text
+    .value_out,
+    .start_key
+);
 
-//memory part
-always_ff @( posedge clk sys) begin
-    if(rst) begin
-        char_cnt <= 0;
-        text_box <= '0
-        value_out <=0;
-    end else if(pressed) begin
-        if(close_btn == ACCEPT) value_out <= text_box;
-        else if ((btns !=0) && char_cnt<N_CHAR) begin
-            char_cnt <= char_cnt +1
-            text_box[char_cnt] <= btns;
-        end else if (btns == DEL && char_cnt > 0) begin
-            char_cnt <= char_cnt-1;
-            text_box[char_cnt] <=0; //erase
-        end
-    end
-end
+    box_display #(.XPOS , .YPOS ) u_display
+    (
+    .clk_display, .clk_sys, .rst,
+    .in_paint, 
+    .x(in_time.x),
+    .y(in_time.y),
+    .sys_hsync, 
+    .sys_vsync,
+    .out_paint
+);
 
-//display part
+delay_timing #(.N(1)) u_delay
+    (
+        .clk(clk_display),
+        .in(in_time),
+        .out(out_time)
+    );
 endmodule

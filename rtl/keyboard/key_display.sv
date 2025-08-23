@@ -1,13 +1,12 @@
-module keyboard_wrapper
+module key_display
 #(
     parameter YPOS = 1,
     parameter XPOS=10,
-    parameter CIDX=4,
-    parameter COLOR_FILE=  "../../rtl/data/color/k5_100x132_pal.mem"
+    parameter CIDX=4
 ) (
     input logic clk_sys, clk_display, rst,
     input logic sys_hsync,sys_vsync,
-    input logic [8:0] buttons,
+    input logic [3:0] btn,
     input logic pressed,
     display_if.IN in_time,
     display_if.OUT out_time,
@@ -23,19 +22,17 @@ localparam KROM_W = CIDX;
 
 logic [$clog2(KROM_DEPTH)-1:0] addr_krom;
 logic [$clog2(K_W)-1:0] addr_lb_rd, addr_lb_wr;
-logic x_in_range, y_in_range, we_lb, we_lb2;
+logic display,display2, y_in_range, we_lb, we_lb2;
 logic [CIDX-1:0] lb_dout, krom_dout, cidx;
-logic [8:0] pos_to_btn;
+logic [3:0] pos_to_btn;
 logic [11:0] paint;
 
-in_range #(.XPOS(XPOS), .YPOS(YPOS), .W(K_W), .H(K_H), .SCALE(1)) u_range
-(.x(in_time.sx), .y(in_time.sy), .x_in_range, .y_in_range);
+in_range #(.XPOS(XPOS), .YPOS(YPOS), .W(K_W), .H(K_H)) u_range
+(.x(in_time.sx), .y(in_time.sy), .y_in_range, .active(display));
 
-delay #( .N(1), .W(1) ) u_d2 (.clk(clk_sys),.sig_in(we_lb),.sig_out(we_lb2) );
 
-pos_to_btn #(.XPOS(0), .YPOS(0), .YW($clog2(K_H)), .XW($clog2(K_W)))
-u_btnpos 
-(.y(in_time.sy-YPOS), .x(addr_lb_rd), .active(), .buttons(pos_to_btn));
+pos_to_btn #(.XPOS(0), .YPOS(0), .COORDW(11)) u_btnpos 
+(.y(in_time.sy-YPOS), .x(in_time.sx-XPOS), .active(), .btn(pos_to_btn));
 
 rom #(.WIDTH(KROM_W), .DEPTH(KROM_DEPTH), .INIT_FILE(K_FILE)) u_krom
  (.clk(clk_sys), .rst, .addr(addr_krom), .dout(krom_dout));
@@ -49,41 +46,37 @@ rom #(.WIDTH(12), .DEPTH(2**CIDX), .INIT_FILE(COLOR_FILE)) u_colr
 
 
 
-assign cidx = (pressed && buttons==pos_to_btn) ? ~lb_dout : lb_dout;
-
-//make linebuffer unit
-
-always_ff @( posedge clk_sys ) begin
-    if(rst ||sys_vsync) addr_krom <= 0;
-    else if(we_lb) addr_krom <= addr_krom +1;
-end
+assign cidx = (btn==pos_to_btn) ? ~lb_dout : lb_dout;
 
 always_ff @( posedge clk_sys ) begin
     if(rst) we_lb <=0;
     else if(y_in_range && sys_hsync) we_lb<=1;
     else if(addr_lb_wr == K_W-2) we_lb <= 1'b0;
+    we_lb2 <= we_lb;
 end
 
 
-always_ff @( posedge clk_sys ) begin
-    if(rst) addr_lb_wr <= 0;
-    else if (y_in_range && sys_hsync) addr_lb_wr <= 0;
-    else if(we_lb2) addr_lb_wr <= addr_lb_wr+1;
-end
+linebuffer_cntl #( .ROM_W(KROM_DEPTH), .LB_W(K_W)) u_lbcntl
+(
+    .rst, .clk_rd(clk_display), .clk_wr(clk_sys),
+    .en_rom(we_lb), .en_wr(we_lb2), .en_rd(display),
+    .rst_wr(y_in_range && sys_hsync),
+    .rst_rd(in_time.hsync),
+    .rst_rom(sys_vsync),
+    .addr_rom(addr_krom),
+    .addr_rd(addr_lb_rd), 
+    .addr_wr(addr_lb_wr)
+);
 
+delay #(.W(1),.N(2)) u_d2 (.clk(clk_display),.sig_in(display),.sig_out(display2));
 
 always_ff @( posedge clk_display ) begin
-    if(rst||in_time.hsync) addr_lb_rd <='0;
-    else if(y_in_range && x_in_range) addr_lb_rd <= addr_lb_rd+1;
-end
-
-always_ff @( posedge clk_display ) begin
-    if(y_in_range && x_in_range)
+    if(display2)
         out_paint.rgb <= paint;
     else out_paint.rgb <= in_paint.rgb;
 end
 
-delay_timing #(.N(1))u_d1
+delay_timing #(.N(2))u_d1
     (
         .clk(clk_display),
         .in(in_time),

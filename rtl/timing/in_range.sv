@@ -4,7 +4,7 @@ module in_range
     parameter XPOS=10,
     parameter W= 16,
     parameter H=16,
-    parameter SCALE =2,
+    parameter SCALE =1,
     parameter COORDW=11
 )( 
     input logic [COORDW-1:0] x,y, 

@@ -9,6 +9,8 @@ logic clk40,clk100;
 logic rst;
 wire vsync, hsync;
 wire [3:0] r, g, b;
+logic pressed;
+logic [3:0] btn;
 
 
 initial begin
@@ -27,6 +29,10 @@ initial begin
     join
 end
 
+initial begin
+    pressed =1;
+    btn=3;
+end
 
 /*
 initial begin
@@ -62,8 +68,8 @@ top dut (
     .r(r),
     .g(g),
     .b(b),
-    .ps2_clk(),
-    .ps2_data()
+    .btn,
+    .pressed
 );
 
 

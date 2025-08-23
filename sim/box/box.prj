@@ -1,0 +1,22 @@
+sv work ../../rtl/timing/display_param.sv \
+        ../../rtl/keyboard/keyboard_param.sv \
+        ../../rtl/timing/display_if.sv \
+        ../../rtl/timing/rgb_if.sv \
+        ../../rtl/timing/delay_timing.sv \
+        ../../rtl/timing/delay.sv \
+        ../../rtl/timing/timing_display_signals.sv \
+        ../../rtl/timing/draw_bg.sv \
+        ../../rtl/timing/posedge_detector.sv \
+        ../../rtl/timing/in_range.sv \
+        ../../rtl/bram/rom_bin.sv \
+        ../../rtl/bram/simple_reg.sv \
+        ../../rtl/keyboard/box_display.sv \
+        ../../rtl/linebuffer_cntl.sv \
+        ../../rtl/cnt_with_scale.sv \
+        ../../rtl/keyboard/pos_to_btn.sv \
+        ../../rtl/lock.sv \
+        ../../rtl/top.sv \
+        ../common/tiff_writer.sv \
+        box_tb.sv
+
+
