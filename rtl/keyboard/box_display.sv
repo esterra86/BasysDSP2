@@ -14,7 +14,7 @@ module box_display #(
     rgb_if.OUT out_paint
 );
 
-import keyboard_param::*;
+import keybox_param::*;
 logic [CHAR_W-1:0] rom_dout;
 logic [TEXT_W-1:0] linebuffer;
 logic [$clog2(CHAR_H)-1:0] addr_rom1;
@@ -31,23 +31,23 @@ always_comb begin
 
    case ({box_area1,box_area2, text_area})
     3'b100: paint_nxt = 12'h777;
-    3'b110: paint_nxt = 12'hf7f;
-    3'b111: paint_nxt = display_text ? 12'h000 : 12'hff7; 
+    3'b110: paint_nxt = 12'hfff;
+    3'b111: paint_nxt = display_text ? 12'h000 : 12'hfff; 
     default: paint_nxt = in_paint.rgb;
    endcase
 end
 
 in_range #(.XPOS(XPOS), .YPOS(YPOS), .W( BOX_W), .H(BOX_H), .SCALE(2)) u_range1
-(.x(in_time.sx), .y(in_time.sy), .y_in_range(), .active(box_area1));
+(.x(in_time.sx), .y(in_time.sy), .y_in_range(), .x_in_range(), .active(box_area1));
 
 in_range #(.XPOS(XPOS+BORDER), .YPOS(YPOS+BORDER), .W(BOX_W-BORDER), .H(BOX_H-BORDER), .SCALE(2)) u_range2
-(.x(in_time.sx), .y(in_time.sy), .y_in_range(), .active(box_area2));
+(.x(in_time.sx), .y(in_time.sy), .y_in_range(), .x_in_range(), .active(box_area2));
 
 in_range #(.XPOS(XPOS+TEXT_X), .YPOS(YPOS+TEXT_Y), .W(TEXT_W), .H(CHAR_H), .SCALE(2)) u_range3
-(.x(in_time.sx), .y(in_time.sy), .y_in_range(y_in_range_text), .active(text_area));
+(.x(in_time.sx), .y(in_time.sy), .y_in_range(y_in_range_text), .x_in_range(), .active(text_area));
 
 rom_bin #(.WIDTH(CHAR_W), .DEPTH(11*CHAR_H), .INIT_FILE(DIGITS_FILE)) u_rom
- (.clk(clk_sys), .rst, .addr(addr_rom2), .dout(rom_dout));
+ (.clk(clk_sys), .addr(addr_rom2), .dout(rom_dout));
 
 lock #( .N(N_CHAR))
  u_lock (.rst, .clk(clk_sys),.sig_to_lock(we_lb),.out(we_lb2) );

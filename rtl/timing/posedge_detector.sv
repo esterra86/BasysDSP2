@@ -7,7 +7,7 @@ module posedge_detector
 
     logic din_prev;
 
-    always_ff @(posedge clk or posedge rst) begin
+    always_ff @(posedge clk) begin
         if(rst) 
             din_prev <=0;
         else 

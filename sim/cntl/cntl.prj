@@ -1,0 +1,10 @@
+sv work ../../rtl/timing/posedge_detector.sv \
+        ../../rtl/keyboard/keybox_param.sv \
+        ../../rtl/timing/in_range.sv \
+        ../../rtl/bram/rom.sv \
+        ../../rtl/bram/simple_reg.sv \
+        ../../rtl/keyboard/key_cntl.sv \
+        ../../rtl/keyboard/pos_to_btn.sv \
+        cntl_tb.sv
+
+

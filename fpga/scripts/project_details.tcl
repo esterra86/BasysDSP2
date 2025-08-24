@@ -33,22 +33,29 @@ set xdc_files {
 
 # Specify SystemVerilog design files location   -- EDIT
 set sv_files {
-        ../rtl/timing/display_param.sv 
-    ../rtl/keyboard/keyboard_param.sv 
+    ../rtl/timing/display_param.sv 
+    ../rtl/keyboard/keybox_param.sv 
     ../rtl/timing/display_if.sv 
     ../rtl/timing/rgb_if.sv 
     ../rtl/timing/delay_timing.sv 
     ../rtl/timing/delay.sv 
-    ../rtl/timing/timing_display_signals.sv
+    ../rtl/timing/timing_display_signals.sv 
     ../rtl/timing/draw_bg.sv 
     ../rtl/timing/posedge_detector.sv 
-    ../rtl/mouse/draw_mouse.sv
     ../rtl/timing/in_range.sv 
+    ../rtl/mouse/draw_mouse.sv 
     ../rtl/bram/rom.sv 
+    ../rtl/bram/rom_bin.sv 
     ../rtl/bram/simple_reg.sv 
-    ../rtl/keyboard/keyboard_wrapper.sv 
-    ../rtl/keyboard/keyboard_cntl.sv 
+    ../rtl/keyboard/key_display.sv 
+    ../rtl/keyboard/key_cntl.sv 
+    ../rtl/keyboard/keyboard.sv 
     ../rtl/keyboard/pos_to_btn.sv 
+    ../rtl/keyboard/box_cntl.sv 
+    ../rtl/keyboard/box_display.sv 
+    ../rtl/keyboard/text_box.sv 
+    ../rtl/lock.sv 
+    ../rtl/cnt_with_scale.sv 
     ../rtl/top.sv 
     rtl/basys3.sv
 }

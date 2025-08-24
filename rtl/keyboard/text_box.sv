@@ -1,46 +1,45 @@
 module text_box #(
-    parameters
+    parameter MAX_VAL=99,
+    parameter XPOS=10,
+    parameter YPOS=1
 ) (
-     input logic clk_sys, clk_display, rst,
+    input logic clk_sys, clk_display, rst,
     input logic sys_hsync,sys_vsync,
-    input logic [3:0] btn,
-    input logic pressed, m_left,
     display_if.IN in_time,
     display_if.OUT out_time,
     rgb_if.IN in_paint,
     rgb_if.OUT out_paint,
-    output logic [?-1:0] value_out,
+    input logic [3:0] btn,
+    input logic [11:0] m_x, m_y,
+    input logic pressed, m_left,
+    output logic [$clog2(MAX_VAL)-1:0] value_out,
     output logic start_key
 );
-    
-    text_box_cntl #(.XPOS ,.YPOS ) u_cntl 
+    import keybox_param::*;
+    logic [3:0] text [N_CHAR-1:0];
+
+    box_cntl #(.YPOS(YPOS),.XPOS(XPOS), .N_CHAR(N_CHAR) ) u_cntl 
     (
-    .rst,clk_sys,clk_display,
+    .clk(clk_sys), .rst,
     .m_left,
-    .x(in_time.x),
-    .y(in_time.y),
+    .m_x,
+    .m_y,
     .btn,
     .pressed,
-    .text
+    .text,
     .value_out,
     .start_key
 );
 
-    box_display #(.XPOS , .YPOS ) u_display
+    box_display #(.YPOS(YPOS),.XPOS(XPOS), .N_CHAR(N_CHAR) ) u_display
     (
     .clk_display, .clk_sys, .rst,
-    .in_paint, 
-    .x(in_time.x),
-    .y(in_time.y),
-    .sys_hsync, 
-    .sys_vsync,
-    .out_paint
+    .sys_hsync, .sys_vsync,
+    .in_time,
+    .out_time,
+    .in_paint,
+    .out_paint,
+    .text
 );
 
-delay_timing #(.N(1)) u_delay
-    (
-        .clk(clk_display),
-        .in(in_time),
-        .out(out_time)
-    );
 endmodule

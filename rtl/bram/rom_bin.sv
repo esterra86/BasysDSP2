@@ -4,7 +4,7 @@ module rom_bin
     parameter WIDTH =8,
     parameter DEPTH=160
 ) (
-    input logic clk, rst,
+    input logic clk, 
     input logic [$clog2(DEPTH)-1:0] addr,
     output logic [WIDTH-1 : 0] dout
 

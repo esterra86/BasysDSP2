@@ -1,49 +1,72 @@
 module box_cntl #(
+    parameter MAX_VAL=99,
     parameter XPOS= 100,
     parameter YPOS = 5,
+    parameter N_CHAR =2
 ) (
-    input logic rst,clk_sys,clk_display,
+    input logic rst,clk,
     input logic  m_left,
-    input logic [10:0] x,y,
+    input logic [11:0] m_x, m_y,
     input logic [3:0] btn,
-    output logic [3:0] text [N_CHAR-1:0],
     input logic pressed,
-    output logic [3:0] value_out,
+    output logic [3:0] text [N_CHAR-1:0],
+    output logic [$clog2(MAX_VAL)-1:0] value_out,
     output logic start_key
-
 );
-import keyboard_param::*;
-logic char_cnt;
-in_range #(.XPOS(XPOS), .YPOS(YPOS), .W(BOX_W), .H(BOX_H)) u_range
-(.x(in_time.sx), .y(in_time.sy), .y_in_range, .active(box_active));
+import keybox_param::*;
+integer i;
+logic [$clog2(N_CHAR)-1:0] char_cnt;
+logic [$clog2(MAX_VAL)-1:0] value_nxt;
+logic box_active, modify;
 
-always_ff @( clk_sys ) begin
+posedge_detector u_det ( .clk, .rst, .sig_in(pressed), .out(sys_pressed));
+
+in_range #(.XPOS(XPOS), .YPOS(YPOS), .W(BOX_W), .H(BOX_H), .SCALE(2), .COORDW(12)) u_range
+(.x(m_x), .y(m_y), .active(box_active), .x_in_range(), .y_in_range());
+
+always_ff @( clk ) begin
     if(rst) start_key <=0;
     else if(m_left && box_active) start_key<=1;
     else start_key <=0;
 end
 
-always_ff @( posedge clk_sys ) begin
+always_ff @( posedge clk ) begin
     if(rst) modify<=0;
     else if (m_left && box_active) modify<=1;
     else if(btn == OK ) modify <=0;
 end
 //memory part
-always_ff @( posedge clk sys) begin
+always_ff @( posedge clk) begin
     if(rst) begin
         char_cnt <= 0;
-        text_box <= '0
-        value_out <=0;
-    end else if(modify && pressed) begin
-        if(btn == OK) value_out <= text_box;
-        else if(btn == DEL && char_cnt > 0)  begin
+        for (i =0 ; i<N_CHAR ; i=i+1 ) begin
+            text[i] <= NULL;
+        end
+    end else if(modify && sys_pressed) begin
+        if(btn == DEL && char_cnt > 0)  begin
             char_cnt <= char_cnt-1;
-            text_box[char_cnt] <=NULL; //erase
+            text[char_cnt-1] <=NULL; //erase
         end else if (btn<=10 && char_cnt<N_CHAR) begin
-            char_cnt <= char_cnt +1
-            text_box[char_cnt] <= btns
+            char_cnt <= char_cnt +1;
+            text[char_cnt] <= btn;
         end
     end
+end
+
+//VALUE
+logic [6:0] val1;
+logic [4:0] val2;
+always_ff @( posedge clk ) begin : blockName
+    if(rst) value_out <=0;
+    else value_out <= value_nxt;
+end
+always_comb begin
+    val1 = {3'b0, text[0]};
+    val2 = {1'b0, text[0]};
+    if(btn == OK && modify && sys_pressed) 
+        value_nxt = val1<<3 + val2<<1 + text[1]; //(tenths * 8) + (tenths * 2) + units
+    else   
+        value_nxt = value_out;
 end
 
 
