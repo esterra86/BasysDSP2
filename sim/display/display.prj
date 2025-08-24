@@ -6,9 +6,9 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/timing/timing_display_signals.sv \
         ../../rtl/timing/draw_bg.sv \
         ../../rtl/timing/posedge_detector.sv \
-        ../../rtl/sint8_to_uint8.sv \
-        ../../rtl/cordic_wrapper.sv \
-        ../../rtl/cordic_display.sv \
+        ../../rtl/convert/sint8_to_uint8.sv \
+        ../../rtl/cordic/cordic_wrapper.sv \
+        ../../rtl/cordic/cordic_display.sv \
         ../../rtl/top.sv \
         ../common/tiff_writer.sv \
         display_tb.sv

@@ -41,10 +41,9 @@ set sv_files {
     ../rtl/timing/timing_display_signals.sv 
     ../rtl/timing/draw_bg.sv 
     ../rtl/timing/posedge_detector.sv 
-    ../rtl/cordic_wrapper.sv 
-    ../rtl/sint8_to_uint8.sv 
-    ../rtl/cordic_write.sv 
-    ../rtl/cordic_display.sv 
+    ../rtl/cordic/cordic_wrapper.sv 
+    ../rtl/cordic/cordic_display.sv 
+    ../rtl/convert/sint8_to_uint8.sv 
     ../rtl/top.sv 
     rtl/basys3.sv
 }
