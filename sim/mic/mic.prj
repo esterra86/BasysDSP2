@@ -1,2 +1,10 @@
-sv work mic_tb.sv
+sv work ../../rtl/mic/deserializer.sv \
+        ../../rtl/timing/posedge_detector.sv \
+        ../../rtl/bram/simple_reg.sv \
+        ../../rtl/mic/freq_div.sv \
+        ../../fpga/rtl/basys3.sv \
+        mic_tb.sv
 
+verilog work    ../../fpga/rtl/clk20_48.v \
+                ../../fpga/rtl/clk20_48_clk_wiz.v \
+                ../common/glbl.v

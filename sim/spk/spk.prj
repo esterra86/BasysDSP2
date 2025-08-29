@@ -1,0 +1,12 @@
+sv work ../../rtl/serializer.sv \
+        ../../rtl/timing/posedge_detector.sv \
+        ../../rtl/mic/freq_div_neg.sv \
+        ../../rtl/mic/freq_div_pos.sv \
+        ../../rtl/cordic/cordic_wrapper_v2.sv \
+        ../../rtl/convert/q6_to_16pcm.sv \
+        ../../rtl/top.sv \
+        spk_tb.sv
+
+vhdl work ../../rtl/cordic/cordic_1.vhd \
+          ../../rtl/bram/ram_8_256.vhd \
+          ../../rtl/cordic/Controlled_Phase_Generator.vhd

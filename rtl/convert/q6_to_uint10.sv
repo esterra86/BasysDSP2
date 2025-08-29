@@ -1,4 +1,4 @@
-module Q6_to_uint10
+module q6_to_uint10
 (
     input  logic signed [7:0] din,   // 1Q6 fixed-point
     output logic [9:0]        dout  // 10-bit unsigned integer

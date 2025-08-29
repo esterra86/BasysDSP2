@@ -13,8 +13,6 @@ module deserializer
 );
 
 
-
-logic cnt_rst;
 logic [$clog2(DESERIALIZER_WD):0] downcnt;
 
 
@@ -23,15 +21,15 @@ always_ff @( posedge clk ) begin
         data_out <= '0;
         downcnt <= DESERIALIZER_WD;
     end else begin
-        if (valid_in) begin
+        if (valid_in && !valid_out) begin
            data_out <= {data_in, data_out[DESERIALIZER_WD-1:1]};
-           downcnt <= (cnt_rst) ? DESERIALIZER_WD-1: downcnt-1;
-        end
+           downcnt <= downcnt-1;
+        end else if(valid_out) downcnt <= DESERIALIZER_WD;
         
     end
 end
 
 assign valid_out = (downcnt==0);
-assign cnt_rst = downcnt==0;
+
 
 endmodule

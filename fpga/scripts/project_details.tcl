@@ -27,31 +27,44 @@ set target xc7a35tcpg236-1
 # Specify .xdc files location                   -- EDIT
 set xdc_files {
     constraints/basys3.xdc
-    constraints/clk_100_40.xdc
+    constraints/clk20_48_late.xdc
+    constraints/clk20_48.xdc
     constraints/clk_100_40_late.xdc
+    constraints/clk_100_40.xdc
+    constraints/other.xdc
 }
 
 # Specify SystemVerilog design files location   -- EDIT
+#../rtl/timing/display_param.sv 
+    #../rtl/timing/display_if.sv 
+    #../rtl/timing/rgb_if.sv 
+    #../rtl/timing/delay_timing.sv 
+    #../rtl/timing/delay.sv 
+    #../rtl/timing/timing_display_signals.sv 
+    #../rtl/timing/draw_bg.sv 
+    #../rtl/timing/posedge_detector.sv 
+    #../rtl/cordic/cordic_wrapper.sv 
+    #../rtl/cordic/cordic_display.sv 
+    #../rtl/convert/sint8_to_uint8.sv 
+    #../rtl/top.sv 
+    # ../rtl/mic/freq_div.sv
 set sv_files {
-    ../rtl/timing/display_param.sv 
-    ../rtl/timing/display_if.sv 
-    ../rtl/timing/rgb_if.sv 
-    ../rtl/timing/delay_timing.sv 
-    ../rtl/timing/delay.sv 
-    ../rtl/timing/timing_display_signals.sv 
-    ../rtl/timing/draw_bg.sv 
-    ../rtl/timing/posedge_detector.sv 
-    ../rtl/cordic/cordic_wrapper.sv 
-    ../rtl/cordic/cordic_display.sv 
-    ../rtl/convert/sint8_to_uint8.sv 
-    ../rtl/top.sv 
+    ../rtl/serializer.sv \
+    ../rtl/timing/posedge_detector.sv \
+    ../rtl/mic/freq_div_neg.sv \
+    ../rtl/mic/freq_div_pos.sv \
+    ../rtl/cordic/cordic_wrapper_v2.sv \
+    ../rtl/convert/q6_to_16pcm.sv \
+    ../rtl/top.sv \
     rtl/basys3.sv
 }
 
 # Specify Verilog design files location         -- EDIT
 set verilog_files {
-    rtl/clk_100_40.v
+    rtl/clk20_48_clk_wiz.v
+    rtl/clk20_48.v
     rtl/clk_100_40_clk_wiz.v
+    rtl/clk_100_40.v
 }
 
 # Specify VHDL design files location            -- EDIT
