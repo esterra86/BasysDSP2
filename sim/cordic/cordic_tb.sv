@@ -1,8 +1,11 @@
 module cordic_tb;
 
 logic rst, clk100;
+integer i,j,k;
+logic  [7:0] sine_out;
 
-localparam T_CLK100 = 10;     // 40 MHz
+
+localparam T_CLK100 = 100;   
 localparam WIDTH = 8;
 
 initial begin
@@ -23,15 +26,19 @@ initial begin
     $timeformat(-3, 5, "ms");
     @(posedge rst);
     @(negedge rst);
-    repeat(300) @(posedge clk100);
+
+    for (i = 0; i < 256; i = i + 1 ) begin
+                @(posedge clk100);
+    end
+
+    repeat(10) @(posedge clk100);
     $finish;
 end
 
 
-top dut (
+sinelut_acc dut(
     .clk(clk100),
-    .rst(rst)
+    .rst(rst),
+    .sine_out(sine_out)
 );
-
-
 endmodule

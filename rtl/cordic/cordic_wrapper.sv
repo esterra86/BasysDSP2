@@ -6,6 +6,7 @@ module cordic_wrapper
 (
     input logic rst,
     input logic clk,
+    input logic [15:0] fcw,
     output logic valid,
     output logic [DATAW-1:0] dout
 );
@@ -22,12 +23,12 @@ end
 //GENERATE DATA
 Controlled_Phase_Generator  u_CPG(
     .system_clock(clk),           // Master clock input
-    .frequency_control_word(FCW), // Phase increment control
+    .frequency_control_word(fcw), // Phase increment control
     .phase_accumulator_out(phase),  // Current phase value
     .output_valid_flag(valid_phase)       // Phase valid flag
 );
 
-cordic_0 u_cordic
+cordic_1 u_cordic
 (
     .aclk(clk),
     .s_axis_phase_tvalid(valid_phase),
