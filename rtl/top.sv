@@ -53,7 +53,7 @@ module top #(parameter CORDW=10) (
     text_box #(.YPOS(1) ,.XPOS(10)) u_box
     (
     .clk_sys(clk100), .clk_display(clk40), .rst,
-    .sys_hsync, .sys_vsync,
+    .sys_hsync,
     .in_time(t1),
     .out_time(t2),
     .in_paint(p1),
