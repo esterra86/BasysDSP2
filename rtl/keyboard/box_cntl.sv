@@ -24,7 +24,7 @@ posedge_detector u_det ( .clk, .rst, .sig_in(pressed), .out(sys_pressed));
 in_range #(.XPOS(XPOS), .YPOS(YPOS), .W(BOX_W), .H(BOX_H), .SCALE(2), .COORDW(12)) u_range
 (.x(m_x), .y(m_y), .active(box_active), .x_in_range(), .y_in_range());
 
-always_ff @( clk ) begin
+always_ff @( posedge clk ) begin
     if(rst) start_key <=0;
     else if(m_left && box_active) start_key<=1;
     else start_key <=0;

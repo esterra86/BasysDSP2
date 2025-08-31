@@ -4,7 +4,7 @@ module text_box #(
     parameter YPOS=1
 ) (
     input logic clk_sys, clk_display, rst,
-    input logic sys_hsync,sys_vsync,
+    input logic sys_hsync,
     display_if.IN in_time,
     display_if.OUT out_time,
     rgb_if.IN in_paint,
@@ -34,7 +34,7 @@ module text_box #(
     box_display #(.YPOS(YPOS),.XPOS(XPOS), .N_CHAR(N_CHAR) ) u_display
     (
     .clk_display, .clk_sys, .rst,
-    .sys_hsync, .sys_vsync,
+    .sys_hsync,
     .in_time,
     .out_time,
     .in_paint,

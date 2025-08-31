@@ -10,7 +10,7 @@ module box_display #(
     input logic [3:0] text [N_CHAR-1:0],
     display_if.IN in_time,
     display_if.OUT out_time,
-    input logic sys_hsync, sys_vsync,
+    input logic sys_hsync,
     rgb_if.OUT out_paint
 );
 
