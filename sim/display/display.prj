@@ -6,12 +6,16 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/timing/timing_display_signals.sv \
         ../../rtl/timing/draw_bg.sv \
         ../../rtl/timing/posedge_detector.sv \
-        ../../rtl/sint8_to_uint8.sv \
-        ../../rtl/cordic_wrapper.sv \
-        ../../rtl/cordic_display.sv \
+        ../../rtl/sinelut/sinelut_acc.sv \
+        ../../rtl/timing/in_range.sv \
+        ../../rtl/cnt.sv \
+        ../../rtl/cnt_with_scale.sv \
+        ../../rtl/bram/rom.sv \
         ../../rtl/top.sv \
+        ../../rtl/grid/grid_param.sv \
+        ../../rtl/drawLine.sv \
+        ../../rtl/grid/sinelut_display2.sv \
         ../common/tiff_writer.sv \
         display_tb.sv
-vhdl work ../../rtl/cordic/cordic_1.vhd \
-        ../../rtl/bram/ram_8_256.vhd \
-          ../../rtl/cordic/Controlled_Phase_Generator.vhd
+
+vhdl work ../../rtl/bram/ram_8x256.vhd 

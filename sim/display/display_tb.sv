@@ -59,6 +59,8 @@ top dut (
 );
 
 
+
+
 tiff_writer #(
     .XDIM(16'd1056),
     .YDIM(16'd628),
