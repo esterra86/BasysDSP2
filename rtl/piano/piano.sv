@@ -1,4 +1,4 @@
-module keyboard #(
+module piano #(
     parameter YPOS = 1,
     parameter XPOS=10
 ) (
@@ -9,14 +9,14 @@ module keyboard #(
     rgb_if.IN in_paint,
     rgb_if.OUT out_paint,
     input logic [11:0] m_x, m_y,
-    input logic m_left, start_key,
-    output logic [3:0] btn,
+    input logic m_left,
+    output logic [4:0] btn,
     output logic pressed    
 
 );
     
 
-key_display  #(.YPOS(YPOS),.XPOS(XPOS)) u_display (
+piano_display  #(.YPOS(YPOS),.XPOS(XPOS)) u_display (
     .clk_sys, .clk_display, .rst,
     .sys_hsync,.sys_vsync,
     .btn,
@@ -28,12 +28,12 @@ key_display  #(.YPOS(YPOS),.XPOS(XPOS)) u_display (
 
 );
 
-key_cntl #( .XPOS(XPOS), .YPOS(YPOS)) u_cntl (
+piano_cntl #( .XPOS(XPOS), .YPOS(YPOS)) u_cntl (
     .clk(clk_sys), .rst, 
     .sys_vsync,
     .m_x,
     .m_y,
-    .m_left, .start_key,
+    .m_left,
     .btn,
     .pressed
 );

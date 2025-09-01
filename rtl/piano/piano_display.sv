@@ -1,4 +1,4 @@
-module key_display
+module piano_display
 #(
     parameter YPOS = 1,
     parameter XPOS=10,
@@ -6,7 +6,7 @@ module key_display
 ) (
     input logic clk_sys, clk_display, rst,
     input logic sys_hsync,sys_vsync,
-    input logic [3:0] btn,
+    input logic [4:0] btn,
     input logic pressed, 
     display_if.IN in_time,
     display_if.OUT out_time,
@@ -14,7 +14,7 @@ module key_display
     rgb_if.OUT out_paint
 
 );
-import keybox_param::*;
+import keypiano_param::*;
 localparam K_W = KEYBOARD_W;
 localparam K_H = KEYBOARD_H;
 localparam KROM_DEPTH = K_H*K_W;
@@ -24,14 +24,14 @@ logic [$clog2(KROM_DEPTH)-1:0] addr_krom;
 logic [$clog2(K_W)-1:0] addr_lb_wr, addr_lb_rd;
 logic display,display2, y_in_range, we_lb, we_lb2, reverse;
 logic [CIDX-1:0] lb_dout, krom_dout, cidx;
-logic [3:0] pos_to_btn;
+logic [4:0] pos_to_btn;
 logic [11:0] paint;
 
 in_range #(.XPOS(XPOS), .YPOS(YPOS), .W(K_W), .H(K_H)) u_range
 (.x(in_time.sx), .y(in_time.sy), .y_in_range,.x_in_range(), .active(display));
 
 
-pos_to_btn #(.XPOS(XPOS), .YPOS(YPOS), .YW(11), .XW(11)) u_btnpos 
+piano_pos_to_btn #(.XPOS(XPOS), .YPOS(YPOS), .YW(11), .XW(11)) u_btnpos 
 (.clk(clk_display), .y(in_time.sy), .x(in_time.sx), .active(), .btn(pos_to_btn));
 
 rom #(.WIDTH(KROM_W), .DEPTH(KROM_DEPTH), .INIT_FILE(K_FILE)) u_krom
