@@ -4,7 +4,7 @@
 
    localparam COLOR_FILE = "../../rtl/piano/piano300x102_palette.mem";
    localparam K_FILE=  "../../rtl/piano/piano300x102.mem";
-   localparam N_LOCK =4;
+   localparam N_LOCK =3;
 
   localparam BTN_NR=17;
 

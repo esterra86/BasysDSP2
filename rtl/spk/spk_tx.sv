@@ -1,9 +1,11 @@
 `timescale 1ns / 1ps
 
-module spk_tx ( 
+module spk_tx 
+#(parameter DATAW = 8
+)( 
     input  logic bclk,clk100,             
     input  logic rst, 
-    input logic  data_to_send,          
+    input  logic [7:0] data_to_send,          
     output logic lrclk, dout
     );
 
@@ -18,9 +20,9 @@ div_sig #(.N(16))u_lrclk (.clk(clk100),.rst,.sig_in(bclk),.sig_out(lrclk) );
 //convert nad load tx_buffer
 posedge_detector u_det5 ( .rst, .clk(clk100), .sig_in(lrclk), .out(prepare_data) ); // rigth channel
 
-q6_to_16pcm u_convert(
-    .q26_in(data_to_send),     // Q2.6 signed input (8-bit)
-    .pcm16_out(data_convert)   // 16-bit PCM output
+u8_to_pcm16 u_convert(
+    .u8(data_to_send),     // Q2.6 signed input (8-bit)
+    .pcm16(data_convert)   // 16-bit PCM output
 );
 
 always_ff @( posedge clk100 ) begin

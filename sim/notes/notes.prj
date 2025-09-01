@@ -1,0 +1,36 @@
+sv work ../../rtl/timing/display_param.sv \
+        ../../rtl/piano/keypiano_param.sv \
+        ../../rtl/timing/display_if.sv \
+        ../../rtl/timing/rgb_if.sv \
+        ../../rtl/timing/delay_timing.sv \
+        ../../rtl/timing/delay.sv \
+        ../../rtl/timing/timing_display_signals.sv \
+        ../../rtl/timing/draw_bg.sv \
+        ../../rtl/timing/posedge_detector.sv \
+        ../../rtl/timing/in_range.sv \
+        ../../rtl/mouse/draw_mouse.sv \
+        ../../rtl/bram/rom.sv \
+        ../../rtl/bram/rom_bin.sv \
+        ../../rtl/bram/simple_reg.sv \
+        ../../rtl/piano/piano_display.sv \
+        ../../rtl/piano/piano_cntl.sv \
+        ../../rtl/piano/piano.sv \
+        ../../rtl/piano/piano_pos_to_btn.sv \
+        ../../rtl/spk/freq_div_pos.sv \
+        ../../rtl/spk/spk_tx.sv \
+        ../../rtl/spk/serializer.sv \
+        ../../rtl/sinelut/sinelut_acc.sv \
+        ../../rtl/piano/piano_gen_note.sv \
+        ../../rtl/lock.sv \
+        ../../rtl/spk/div_sig.sv \
+        ../../rtl/convert/u8_to_pcm16.sv \
+        ../../rtl/timing/negedge_detector.sv \
+        ../../rtl/cnt_with_scale.sv \
+        ../../rtl/top.sv \
+        ../common/tiff_writer.sv \
+        notes_tb.sv
+
+vhdl work ../../rtl/mouse/MouseCtl.vhd \
+          ../../rtl/mouse/Ps2Interface.vhd \
+          ../../rtl/mouse/MouseDisplay.vhd \
+

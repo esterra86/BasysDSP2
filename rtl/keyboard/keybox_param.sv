@@ -4,7 +4,7 @@
 
    localparam K_FILE = "../../rtl/data/k8_75x118.mem";
    localparam COLOR_FILE=  "../../rtl/data/color/k8_75x118_pal.mem";
-   localparam N_LOCK =4;
+   localparam N_LOCK =1;
 
    localparam NULL = 4'hb;
    localparam DEL = 4'he;

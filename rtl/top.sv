@@ -1,13 +1,14 @@
 `timescale 1ns / 1ps
 
 module top #(parameter CORDW=10) ( 
-    input  logic clk40,clk100,             
+    input  logic clk40,clk100, clk20_48, clk10,          
     input  logic rst,             
     output logic hsync,
     output logic vsync,
     output logic [3:0] r,
     output logic [3:0] g,
     output logic [3:0] b,
+    output logic bclk,
     inout  logic ps2_clk, ps2_data
     );
 
@@ -15,9 +16,20 @@ module top #(parameter CORDW=10) (
     display_if t0(), t1(), t2(), t3(), t4();
 
     logic sys_hsync, sys_vsync;
-    logic [4:0] btn;
+    logic [4:0] btn_note;
     logic [11:0] m_x, m_y;
-    wire pressed;
+    logic [7:0] data_to_spk;
+    wire pressed_piano, tx_active, bclk1;
+
+    freq_div_pos #(
+        .N(10)
+    ) u_bclk (
+        .clk(clk20_48),
+        .rst(rst),
+        .clk_out(bclk1)
+    );
+
+    assign bclk = bclk1 && tx_active;
 
     timing_display_signals u_timing(
         .clk(clk40),
@@ -61,10 +73,28 @@ module top #(parameter CORDW=10) (
         .out_paint(p2),
         .m_x, .m_y,
         .m_left, 
-        .btn,
-        .pressed()
+        .btn(btn_note),
+        .pressed(pressed_piano)
     );
     
+ 
+    piano_gen_note u_gentxdata(
+    .clk_gen(clk10),
+    .rst(rst),
+    .pressed(pressed_piano),
+    .valid(tx_active),
+    .btn(btn_note),
+    .dout(data_to_spk)
+);
+
+    spk_tx u_tx ( 
+        .bclk(bclk),
+        .clk100(clk100),
+        .rst(rst),
+        .data_to_send(data_to_spk),
+        .lrclk(lrclk),
+        .dout(dout)
+    );
     
     draw_mouse  u_draw_mouse(
             .clk(clk40),
