@@ -5,7 +5,9 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/timing/delay_timing.sv \
         ../../rtl/timing/delay.sv \
         ../../rtl/timing/timing_display_signals.sv \
-        ../../rtl/timing/draw_bg.sv \
+        ../../rtl/logo/hitomezashi.sv \
+        ../../rtl/logo/draw_bg.sv \
+        ../../rtl/logo/logo.sv \
         ../../rtl/timing/posedge_detector.sv \
         ../../rtl/timing/in_range.sv \
         ../../rtl/mouse/draw_mouse.sv \

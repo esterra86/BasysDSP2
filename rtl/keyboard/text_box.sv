@@ -13,7 +13,7 @@ module text_box #(
     input logic [11:0] m_x, m_y,
     input logic pressed, m_left,
     output logic [$clog2(MAX_VAL)-1:0] value_out,
-    output logic start_key
+    output logic start_key, new_val
 );
     import keybox_param::*;
     logic [3:0] text [N_CHAR-1:0];

@@ -20,32 +20,16 @@
  
  
 import display_param::*;
-
  
- logic [11:0] rgb_nxt;
+ logic [11:0] rgb_nxt, rgb_mosaika;
  
- 
-
-  always_ff @(posedge clk) begin : bg_ff_blk
-    if (rst) begin
-        out_timing.sy <= '0;
-        out_timing.vsync <= '0;
-        out_timing.vblnk<= '0;
-        out_timing.sx <= '0;
-        out_timing.hsync  <= '0;
-        out_timing.hblnk <= '0;
-        out_paint.rgb  <= '0;
-    end else begin
-        out_timing.sy <=in_timing.sy;
-        out_timing.vsync  <=in_timing.vsync;
-        out_timing.vblnk <= in_timing.vblnk;
-        out_timing.sx <=in_timing.sx;
-        out_timing.hsync  <=in_timing.hsync;
-        out_timing.hblnk <= in_timing.hblnk;
-        out_paint.rgb  <=rgb_nxt;
-    end
-end
- 
+ always_ff @( posedge clk ) begin
+     if (rst)
+         out_paint.rgb <= 12'h0_0_0;
+     else
+         out_paint.rgb <= rgb_nxt;
+    
+ end
  always_comb begin : bg_comb_blk
      if (in_timing.vblnk || in_timing.hblnk) begin             // Blanking region:
          rgb_nxt = 12'h0_0_0;                    // - make it it black.
@@ -60,8 +44,20 @@ end
              rgb_nxt = 12'h0_0_f;                // - - make a blue line.
 
          else                                    // The rest of active display pixels:
-            rgb_nxt = 12'hf_f_f;                // - fill with gray.
+            rgb_nxt =rgb_mosaika;                // - fill with gray.
      end
  end
  
+hitomezashi u_mosaika(
+    .clk,
+    .sx(in_timing.sx), .sy(in_timing.sy),
+    .rgb(rgb_mosaika)
+);
+
+delay_timing #(.N(2))u_d1
+    (
+        .clk(clk),
+        .in(in_timing),
+        .out(out_timing)
+    );
  endmodule

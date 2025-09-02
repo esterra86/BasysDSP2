@@ -10,14 +10,16 @@ module box_cntl #(
     input logic [3:0] btn,
     input logic pressed,
     output logic [3:0] text [N_CHAR-1:0],
-    output logic [$clog2(MAX_VAL)-1:0] value_out,
-    output logic start_key
+    output logic [$clog2(MAX_VAL)-1:0] value_out, //$clog2(99) =7
+    output logic start_key,
+    output logic new_val
 );
 import keybox_param::*;
 integer i;
 logic [$clog2(N_CHAR)-1:0] char_cnt;
 logic [$clog2(MAX_VAL)-1:0] value_nxt;
 logic box_active, modify;
+logic new_val_nxt;
 
 posedge_detector u_det ( .clk, .rst, .sig_in(pressed), .out(sys_pressed));
 
@@ -55,7 +57,7 @@ end
 
 //VALUE
 logic [6:0] val1;
-logic [4:0] val2;
+logic [6:0] val2;
 always_ff @( posedge clk ) begin : blockName
     if(rst) value_out <=0;
     else value_out <= value_nxt;
@@ -67,7 +69,12 @@ always_comb begin
         value_nxt = val1<<3 + val2<<1 + text[1]; //(tenths * 8) + (tenths * 2) + units
     else   
         value_nxt = value_out;
+
+    new_val_nxt = btn == OK && modify && sys_pressed;
 end
 
+always_ff @( posedge clk ) begin : blockName
+        new_val <= new_val_nxt;
+    end
 
 endmodule

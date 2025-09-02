@@ -4,14 +4,12 @@ sv work ../../rtl/timing/display_param.sv \
         ../../rtl/timing/delay_timing.sv \
         ../../rtl/timing/delay.sv \
         ../../rtl/timing/timing_display_signals.sv \
-        ../../rtl/timing/draw_bg.sv \
+        ../../rtl/logo/hitomezashi.sv \
+        ../../rtl/logo/draw_bg.sv \
         ../../rtl/timing/posedge_detector.sv \
-        ../../rtl/sint8_to_uint8.sv \
-        ../../rtl/cordic_wrapper.sv \
-        ../../rtl/cordic_display.sv \
+        ../../rtl/bram/rom.sv \
+        ../../rtl/bram/simple_reg.sv \
+        ../../rtl/logo/logo.sv \
         ../../rtl/top.sv \
         ../common/tiff_writer.sv \
         display_tb.sv
-vhdl work ../../rtl/cordic/cordic_1.vhd \
-        ../../rtl/bram/ram_8_256.vhd \
-          ../../rtl/cordic/Controlled_Phase_Generator.vhd

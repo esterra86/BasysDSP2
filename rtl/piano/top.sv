@@ -1,13 +1,14 @@
 `timescale 1ns / 1ps
 
 module top #(parameter CORDW=10) ( 
-    input  logic clk40,clk100,             
+    input  logic clk40,clk100, clk20_48, clk10,          
     input  logic rst,             
     output logic hsync,
     output logic vsync,
     output logic [3:0] r,
     output logic [3:0] g,
     output logic [3:0] b,
+    output logic bclk,
     inout  logic ps2_clk, ps2_data
     );
 
@@ -15,9 +16,20 @@ module top #(parameter CORDW=10) (
     display_if t0(), t1(), t2(), t3(), t4();
 
     logic sys_hsync, sys_vsync;
-    logic [3:0] btn;
+    logic [4:0] btn_note;
     logic [11:0] m_x, m_y;
-    wire start_key, pressed;
+    logic [7:0] data_to_spk;
+    wire pressed_piano, tx_active, bclk1;
+
+    freq_div_pos #(
+        .N(10)
+    ) u_bclk (
+        .clk(clk20_48),
+        .rst(rst),
+        .clk_out(bclk1)
+    );
+
+    assign bclk = bclk1 && tx_active;
 
     timing_display_signals u_timing(
         .clk(clk40),
@@ -50,55 +62,56 @@ module top #(parameter CORDW=10) (
     draw_bg u_bg
     (  .clk(clk40), .rst, .out_timing(t1), .in_timing(t0), .out_paint(p1) );
 
-    text_box #(.YPOS(1) ,.XPOS(10)) u_box
-    (
-    .clk_sys(clk100), .clk_display(clk40), .rst,
-    .sys_hsync,
-    .in_time(t1),
-    .out_time(t2),
-    .in_paint(p1),
-    .out_paint(p2),
-    .m_x, .m_y,
-    .btn,
-    .pressed, 
-    .m_left,
-    .value_out(),
-    .start_key
-);
-    
 
-    keyboard #(.YPOS(1) ,.XPOS(100)) u_key 
+    piano #(.YPOS(1) ,.XPOS(10)) u_keypiano
     (
         .clk_sys(clk100), .clk_display(clk40), .rst,
         .sys_hsync, .sys_vsync,
-        .in_time(t2),
-        .out_time(t3),
-        .in_paint(p2),
-        .out_paint(p3),
+        .in_time(t1),
+        .out_time(t2),
+        .in_paint(p1),
+        .out_paint(p2),
         .m_x, .m_y,
         .m_left, 
-        .start_key,
-        .btn,
-        .pressed
+        .btn(btn_note),
+        .pressed(pressed_piano)
     );
     
+ 
+    piano_gen_note u_gentxdata(
+    .clk_gen(clk10),
+    .rst(rst),
+    .pressed(pressed_piano),
+    .valid(tx_active),
+    .btn(btn_note),
+    .dout(data_to_spk)
+);
+
+    spk_tx u_tx ( 
+        .bclk(bclk),
+        .clk100(clk100),
+        .rst(rst),
+        .data_to_send(data_to_spk),
+        .lrclk(lrclk),
+        .dout(dout)
+    );
     
     draw_mouse  u_draw_mouse(
             .clk(clk40),
             .rst,
-            .in_time(t3),
-            .in_paint(p3),
-            .out_time(t4),
-            .out_paint(p4),
+            .in_time(t2),
+            .in_paint(p2),
+            .out_time(t3),
+            .out_paint(p3),
             .xpos(m_x),
             .ypos(m_y)
     );
 
     always_comb begin
-        hsync = t4.hsync;
-        vsync <= t4.vsync;
+        hsync = t3.hsync;
+        vsync <= t3.vsync;
 
-        {r,g,b}  = p4.rgb;  
+        {r,g,b}  = p3.rgb;  
     end
 
 
