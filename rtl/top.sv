@@ -9,6 +9,8 @@ module top #(parameter CORDW=10) (
     output logic [3:0] g,
     output logic [3:0] b,
     output logic bclk,
+    output logic lrclk,
+    output logic dout,
     inout  logic ps2_clk, ps2_data
     );
 
