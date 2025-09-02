@@ -1,4 +1,4 @@
-module pos_to_btn #(
+module key_pos_to_btn #(
     parameter XPOS = 1+2,
     parameter YPOS = 10,
     parameter YW = 10,

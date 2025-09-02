@@ -12,7 +12,7 @@ module text_box #(
     input logic [3:0] btn,
     input logic [11:0] m_x, m_y,
     input logic pressed, m_left,
-    output logic [$clog2(MAX_VAL)-1:0] value_out,
+    output logic [9:0] value_out,
     output logic start_key, new_val
 );
     import keybox_param::*;
@@ -27,6 +27,7 @@ module text_box #(
     .btn,
     .pressed,
     .text,
+    .new_val,
     .value_out,
     .start_key
 );

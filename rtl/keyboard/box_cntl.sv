@@ -1,5 +1,4 @@
 module box_cntl #(
-    parameter MAX_VAL=99,
     parameter XPOS= 100,
     parameter YPOS = 5,
     parameter N_CHAR =2
@@ -10,14 +9,14 @@ module box_cntl #(
     input logic [3:0] btn,
     input logic pressed,
     output logic [3:0] text [N_CHAR-1:0],
-    output logic [$clog2(MAX_VAL)-1:0] value_out, //$clog2(99) =7
+    output logic [9:0] value_out,
     output logic start_key,
     output logic new_val
 );
 import keybox_param::*;
 integer i;
 logic [$clog2(N_CHAR)-1:0] char_cnt;
-logic [$clog2(MAX_VAL)-1:0] value_nxt;
+logic [9:0] value_nxt;
 logic box_active, modify;
 logic new_val_nxt;
 
@@ -47,34 +46,52 @@ always_ff @( posedge clk) begin
     end else if(modify && sys_pressed) begin
         if(btn == DEL && char_cnt > 0)  begin
             char_cnt <= char_cnt-1;
-            text[char_cnt-1] <=NULL; //erase
+            text <= {text[1:0], NULL}; //erase
+            text[2] <= text[1];
+            text[1] <= text[0];
+            text[0] <= NULL;
         end else if (btn<=10 && char_cnt<N_CHAR) begin
             char_cnt <= char_cnt +1;
-            text[char_cnt] <= btn;
+            text[0] <= text[1];
+            text[1] <= text[2];
+            text[2] <= btn;
         end
     end
 end
 
 //VALUE
-logic [6:0] val1;
-logic [6:0] val2;
-always_ff @( posedge clk ) begin : blockName
-    if(rst) value_out <=0;
-    else value_out <= value_nxt;
-end
-always_comb begin
-    val1 = {3'b0, text[0]};
-    val2 = {1'b0, text[0]};
-    if(btn == OK && modify && sys_pressed) 
-        value_nxt = val1<<3 + val2<<1 + text[1]; //(tenths * 8) + (tenths * 2) + units
-    else   
-        value_nxt = value_out;
+logic [7:0] hundreds;
+logic [7:0] tens;
+logic [7:0] units;
 
-    new_val_nxt = btn == OK && modify && sys_pressed;
-end
-
-always_ff @( posedge clk ) begin : blockName
-        new_val <= new_val_nxt;
+always_ff @( posedge clk ) begin
+    if(rst) begin 
+        value_out <=0;
+        new_val <= 0;
+    end else begin
+        value_out <= value_nxt;
+        new_val <= btn == OK && modify && sys_pressed;
     end
+end
+
+always_comb begin
+    if(rst) begin
+        value_nxt =0;
+        hundreds=0;
+        tens=0;
+        units=0;
+    end 
+    else if (btn == OK && modify && sys_pressed) begin
+
+        hundreds = text[0] != NULL ? {4'b0, text[0]} : 0;
+        tens     = text[1] != NULL ? {4'b0, text[1]} : 0;
+        units    = text[2] != NULL ? {4'b0, text[2]} : 0;
+
+        value_nxt = ((hundreds << 6) + (hundreds << 5) + (hundreds << 2)) // *100
+                  + ((tens << 3) + (tens << 1))                           // *10
+                  + units;                                               // *1
+    end
+end
+
 
 endmodule

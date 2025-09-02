@@ -12,7 +12,7 @@ wire [3:0] r, g, b;
 logic m_left;
 logic [11:0] m_x, m_y;
 integer i;
-
+import keybox_param::*;
 initial begin
     rst = 1'b0;
     #(1.25*T_CLK40) rst = 1'b1;
@@ -48,54 +48,63 @@ initial begin
     @(negedge rst);
     m_left=0;
     wait (vsync == 1'b0);
-    /*
+    
+    // force dut.box_val = 80;
+
     //--------------------------------START_KEY
     force dut.m_x = 12'd20; 
     force dut.m_y = 12'd25;
-    @(posedge clk100); m_left =1;
-    @(posedge clk100); m_left =0;
+    @(posedge clk100); force dut.m_left =1;
+    @(posedge clk100); force dut.m_left =0;
     repeat(1)  @(negedge vsync);
+    //  //----------------------------------BTN2
+    // force dut.m_x = 12'd138;
+    // force dut.m_y = 12'd25;
+    // repeat(2) @(posedge clk100);
+    //    force dut.m_left =1;
+    // @(posedge clk100);
+    //     force dut.m_left =0;
+    // repeat(1)  @(negedge vsync);
     //----------------------------------BTN1
     force dut.m_x = 12'd115; 
     force dut.m_y = 12'd25;
     repeat(2) @(posedge clk100);
-        m_left =1;
+        force dut.m_left =1;
     @(posedge clk100);
-        m_left =0;
+        force dut.m_left =0;
     repeat(1)  @(negedge vsync);
     //----------------------------------BTN2
     force dut.m_x = 12'd138;
     force dut.m_y = 12'd25;
     repeat(2) @(posedge clk100);
-        m_left =1;
+       force dut.m_left =1;
     @(posedge clk100);
-        m_left =0;
+        force dut.m_left =0;
     repeat(1)  @(negedge vsync);
     //----------------------------------DEL
-    force dut.m_x = 12'd161; 
-    force dut.m_y = 12'd106;
-    repeat(2) @(posedge clk100);
-        m_left =1;
-    @(posedge clk100);
-        m_left =0;
-    repeat(1)  @(negedge vsync);
+    // force dut.m_x = 12'd161; 
+    // force dut.m_y = 12'd106;
+    // repeat(2) @(posedge clk100);
+    //     m_left =1;
+    // @(posedge clk100);
+    //     m_left =0;
+    // repeat(1)  @(negedge vsync);
     //-----------------------------------OK
     force dut.m_x = 12'd115; 
     force dut.m_y = 12'd106;
     repeat(2) @(posedge clk100);
-        m_left =1;
+        force dut.m_left =1;
     @(posedge clk100);
-        m_left =0;
+        force dut.m_left =0;
     repeat(1)  @(negedge vsync);
-    //-----------------------------------BTN3
-    force dut.m_x = 12'd161; 
-    force dut.m_y = 12'd25;
-    repeat(2) @(posedge clk100);
-        m_left =1;
-    @(posedge clk100);
-        m_left =0;
-    */
-    repeat(2)  @(negedge vsync);
+    // //-----------------------------------BTN3
+    // force dut.m_x = 12'd161; 
+    // force dut.m_y = 12'd25;
+    // repeat(2) @(posedge clk100);
+    //     m_left =1;
+    // @(posedge clk100);
+    //     m_left =0;
+    // repeat(1)  @(negedge vsync);
 
     $finish;
 end
@@ -140,5 +149,13 @@ tiff_writer #(
     .go(vsync)
 );
 
-
+//  force dut.u_box.u_cntl.btn=OK;
+//     force dut.u_box.u_cntl.modify=1;
+//     force dut.u_box.u_cntl.sys_pressed=1;
+//     repeat(2) @(posedge clk100);
+//         force dut.m_left =1;
+//     @(posedge clk100);
+//         force dut.m_left =0;
+//         force dut.u_box.u_cntl.sys_pressed=1;
+//     repeat(1)  @(negedge vsync);
 endmodule

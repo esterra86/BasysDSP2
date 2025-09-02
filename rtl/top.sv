@@ -11,12 +11,12 @@ module top #(parameter CORDW=10) (
     inout  logic ps2_clk, ps2_data
     );
 
-    rgb_if p1(), p2(), p3(), p4();
-    display_if t0(), t1(), t2(), t3(), t4();
+    rgb_if p1(), p2(), p3(), p4(), p5();
+    display_if t0(), t1(), t2(), t3(), t4(), t5();
 
     logic sys_hsync, sys_vsync;
     logic [3:0] btn;
-    logic [7:0] box_val;
+    logic [9:0] box_val;
     logic [11:0] m_x, m_y;
     wire start_key, pressed, new_box_val;
 
@@ -91,11 +91,11 @@ module top #(parameter CORDW=10) (
         .sys_hsync,
         .sys_vsync,
         .new_val(new_box_val),
-        .pos_val({3'b0, box_val}),
+        .pos_val(box_val),
         .in_time(t3),
         .in_paint(p3),
         .out_time(t4),
-        .out_paint(p4),
+        .out_paint(p4)
     );
 
 

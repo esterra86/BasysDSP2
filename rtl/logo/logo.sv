@@ -5,7 +5,7 @@ module logo
 (
     input logic clk_display, clk_sys, rst,
     input logic sys_hsync, sys_vsync,
-    input logic [10:0] pos_val,
+    input logic [9:0] pos_val,
     input logic new_val,
     rgb_if.IN in_paint,
     display_if.IN in_time,
@@ -37,8 +37,8 @@ always_ff @( posedge clk_sys ) begin : blockName
         xpos <= INIT_XPOS;
         ypos <= INIT_YPOS;
     end else if(new_val) begin
-        xpos <= pos_val_2;
-        ypos <= in_time.sy;
+        xpos <= xpos_nxt;
+        ypos <= ypos_nxt;
     end
 end
 always_comb begin
