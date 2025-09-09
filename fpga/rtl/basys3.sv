@@ -21,7 +21,7 @@ clk_100_40 u_clk
 (
     .clk40(clk40),
     .clk100(clk100),
-    .clk_in1(clk),
+    .clk(clk),
     .locked()
 );
 

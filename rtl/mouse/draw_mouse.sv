@@ -33,7 +33,8 @@ MouseDisplay u_mouse_display(
      .rgb_in(in_paint.rgb),
      .rgb_out(rgb_nxt),
      .hcount(in_time.sx),
-     .vcount(in_time.sy)
+     .vcount(in_time.sy),
+     .enable_mouse_display_out()
      );
 
 endmodule

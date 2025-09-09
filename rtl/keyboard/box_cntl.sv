@@ -19,6 +19,7 @@ logic [$clog2(N_CHAR)-1:0] char_cnt;
 logic [9:0] value_nxt;
 logic box_active, modify;
 logic new_val_nxt;
+logic sys_pressed;
 
 posedge_detector u_det ( .clk, .rst, .sig_in(pressed), .out(sys_pressed));
 
@@ -68,29 +69,22 @@ always_ff @( posedge clk ) begin
     if(rst) begin 
         value_out <=0;
         new_val <= 0;
-    end else begin
+    end else if(btn == OK && modify && sys_pressed)begin
         value_out <= value_nxt;
-        new_val <= btn == OK && modify && sys_pressed;
+        new_val <= 1;
+    end else begin
+        new_val <=0;
     end
 end
 
 always_comb begin
-    if(rst) begin
-        value_nxt =0;
-        hundreds=0;
-        tens=0;
-        units=0;
-    end 
-    else if (btn == OK && modify && sys_pressed) begin
+    hundreds = text[0] != NULL ? {4'b0, text[0]} : 0;
+    tens     = text[1] != NULL ? {4'b0, text[1]} : 0;
+    units    = text[2] != NULL ? {4'b0, text[2]} : 0;
 
-        hundreds = text[0] != NULL ? {4'b0, text[0]} : 0;
-        tens     = text[1] != NULL ? {4'b0, text[1]} : 0;
-        units    = text[2] != NULL ? {4'b0, text[2]} : 0;
-
-        value_nxt = ((hundreds << 6) + (hundreds << 5) + (hundreds << 2)) // *100
-                  + ((tens << 3) + (tens << 1))                           // *10
-                  + units;                                               // *1
-    end
+    value_nxt = ((hundreds << 6) + (hundreds << 5) + (hundreds << 2)) // *100
+              + ((tens << 3) + (tens << 1))                           // *10
+              + units;                                               // *1
 end
 
 

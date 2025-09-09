@@ -50,7 +50,7 @@ import display_param::*;
  
 hitomezashi u_mosaika(
     .clk,
-    .sx(in_timing.sx), .sy(in_timing.sy),
+    .sx(in_timing.sx[9:0]), .sy(in_timing.sy[8:0]),
     .rgb(rgb_mosaika)
 );
 

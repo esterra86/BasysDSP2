@@ -74,15 +74,15 @@ module clk_100_40_clk_wiz
   output        clk40,
   // Status and control signals
   output        locked,
-  input         clk_in1
+  input         clk
  );
   // Input buffering
   //------------------------------------
-wire clk_in1_clk_100_40;
+wire clk_clk_100_40;
 wire clk_in2_clk_100_40;
   IBUF clkin1_ibufg
-   (.O (clk_in1_clk_100_40),
-    .I (clk_in1));
+   (.O (clk_clk_100_40),
+    .I (clk));
 
 
 
@@ -163,7 +163,7 @@ wire clk_in2_clk_100_40;
     .CLKOUT6             (clkout6_unused),
      // Input clock control
     .CLKFBIN             (clkfbout_buf_clk_100_40),
-    .CLKIN1              (clk_in1_clk_100_40),
+    .CLKIN1              (clk_clk_100_40),
     .CLKIN2              (1'b0),
      // Tied to always select the primary input clock
     .CLKINSEL            (1'b1),

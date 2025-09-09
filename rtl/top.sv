@@ -17,7 +17,8 @@ module top #(parameter CORDW=10) (
     logic sys_hsync, sys_vsync;
     logic [3:0] btn;
     logic [9:0] box_val;
-    logic [11:0] m_x, m_y;
+    logic [11:0] mx_sys, my_sys;
+    logic [11:0] mx_dis, my_dis;
     wire start_key, pressed, new_box_val;
 
     timing_display_signals u_timing(
@@ -33,11 +34,14 @@ module top #(parameter CORDW=10) (
     MouseCtl  u_mouse_ctl(
 	.clk(clk100),
 	.rst,
-	.xpos(m_x),
-	.ypos(m_y),
+	.xpos(mx_sys),
+	.ypos(my_sys),
     .zpos(),
 	.setmax_x(1'b0),
 	.setmax_y(1'b0),
+    .new_event(),
+    .setx(),
+    .sety(),
 	.ps2_clk, 
 	.ps2_data,
     .left(m_left),
@@ -59,7 +63,7 @@ module top #(parameter CORDW=10) (
     .out_time(t2),
     .in_paint(p1),
     .out_paint(p2),
-    .m_x, .m_y,
+    .m_x(mx_sys), .m_y(my_sys),
     .btn,
     .pressed, 
     .m_left,
@@ -77,14 +81,14 @@ module top #(parameter CORDW=10) (
         .out_time(t3),
         .in_paint(p2),
         .out_paint(p3),
-        .m_x, .m_y,
-        .m_left, 
+        .m_x(mx_sys), .m_y(my_sys),
+        .m_left,
         .start_key,
         .btn,
         .pressed
     );
     
-        logo u_logo(
+    logo u_logo(
         .clk_display(clk40),
         .clk_sys(clk100),
         .rst(rst),
@@ -98,7 +102,17 @@ module top #(parameter CORDW=10) (
         .out_paint(p4)
     );
 
-
+    logic load_mpos;
+    posedge_detector u_det ( .clk(clk40), .rst(rst), .sig_in(t4.vsync), .out(load_mpos));
+    always_ff @(posedge clk40) begin
+        if(rst) begin
+            mx_dis <= 0;
+            my_dis <= 0;
+        end else if(load_mpos) begin
+            mx_dis <= mx_sys;
+            my_dis <= my_sys;
+        end
+    end
     
     draw_mouse  u_draw_mouse(
             .clk(clk40),
@@ -107,8 +121,8 @@ module top #(parameter CORDW=10) (
             .in_paint(p4),
             .out_time(t5),
             .out_paint(p5),
-            .xpos(m_x),
-            .ypos(m_y)
+            .xpos(mx_dis),
+            .ypos(my_dis)
     );
 
     always_comb begin

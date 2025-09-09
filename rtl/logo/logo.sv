@@ -47,7 +47,7 @@ always_comb begin
     display = x_in_range && y_in_range;
 end
 
-rom #(.WIDTH(LOGO_W), .DEPTH(LOGO_DEPTH), .INIT_FILE(LOGO_FILE)) u_bmap
+rom #(.WIDTH(CIDX), .DEPTH(LOGO_DEPTH), .INIT_FILE(LOGO_FILE)) u_bmap
  (.clk(clk_sys), .addr(addr_bmap), .dout(bmap_dout));
 
 

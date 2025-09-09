@@ -1,6 +1,7 @@
 module hitomezashi (
     input logic clk,
-    input logic [10:0] sx, sy,
+    input logic [9:0] sx, 
+    input logic [8:0] sy,
     output logic [11:0] rgb
 );
 
