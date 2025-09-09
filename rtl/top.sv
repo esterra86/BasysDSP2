@@ -103,7 +103,7 @@ module top #(parameter CORDW=10) (
     );
 
     logic load_mpos;
-    posedge_detector u_det ( .clk(clk40), .rst(rst), .sig_in(t4.vsync), .out(load_mpos));
+    posedge_detector u_load_mpos ( .clk(clk40), .rst(rst), .sig_in(t4.vsync), .out(load_mpos));
     always_ff @(posedge clk40) begin
         if(rst) begin
             mx_dis <= 0;
